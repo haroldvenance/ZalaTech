@@ -21,6 +21,14 @@ export const metadata: Metadata = {
     canonical: "/",
   },
 
+  // Favicon : icône carrée affichée dans l'onglet du navigateur,
+  // les favoris et (via Google) à côté du nom du site dans les résultats.
+  icons: {
+    icon: [{ url: "/faviconcarre.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/faviconcarre.png",
+    apple: "/faviconcarre.png",
+  },
+
   openGraph: {
     title: "Zala Tech | Solutions Informatiques & Technologies",
     description:
@@ -46,6 +54,16 @@ export const metadata: Metadata = {
       "Des solutions technologiques modernes, sécurisées et évolutives.",
     images: ["/og-image.jpg"],
   },
+};
+
+// Données structurées : indiquent à Google le NOM du site affiché
+// à côté du favicon dans les résultats de recherche.
+const siteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Zala Tech",
+  alternateName: ["ZalaTech", "Zala Tech Congo"],
+  url: baseUrl,
 };
 
 const initTheme = `
@@ -74,6 +92,10 @@ export default function RootLayout({
     <html lang="fr" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: initTheme }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+        />
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
