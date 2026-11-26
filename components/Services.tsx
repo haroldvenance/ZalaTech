@@ -1,53 +1,111 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, BrainCircuit, ShieldCheck, Network, Database, Terminal } from "lucide-react";
+import {
+  ArrowRight,
+  BrainCircuit,
+  Code2,
+  Database,
+  Network,
+  ShieldCheck,
+  Terminal,
+} from "lucide-react";
+
+import SectionHeading from "@/components/SectionHeading";
 import { usePrefs } from "@/components/Preferences";
 
 const icons = [Code2, BrainCircuit, ShieldCheck, Network, Database, Terminal];
-
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
-const item = { hidden: { opacity: 0, y: 28 }, show: { opacity: 1, y: 0, transition: { duration: 0.55 } } };
+const colors = ["#2F6BFF", "#6D4DF0", "#FF7A3D", "#3B4FD8", "#14B8A6", "#EC4899"];
 
 export default function Services() {
   const { t } = usePrefs();
 
   return (
-    <section id="services" className="section-padding bg-zala-cream dark:bg-zala-blue transition-colors duration-300">
+    <section id="services" className="section-padding bg-page">
       <div className="section-container">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="section-eyebrow">{t.services.eyebrow}</span>
-          <h2 className="mt-4 font-heading text-3xl font-bold text-zala-blue dark:text-white sm:text-4xl">
-            {t.services.title}
-          </h2>
-          <p className="mt-4 font-body text-zala-blue/70 dark:text-white/60">
-            {t.services.subtitle}
-          </p>
-        </div>
+        <SectionHeading
+          lines
+          title={t.services.title}
+          subtitle={t.services.subtitle}
+        />
 
-        <motion.div variants={container} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.12 }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {t.services.items.map((service, index) => {
-            const Icon = icons[index];
+            const Icon = icons[index % icons.length];
+            const color = colors[index % colors.length];
+
             return (
-              <motion.div
+              <motion.article
                 key={service.title}
-                variants={item}
-                whileHover={{ y: -8 }}
-                className="group rounded-2xl border border-zala-blue/5 dark:border-white/10 bg-white dark:bg-white/[0.02] p-7 shadow-sm dark:shadow-glass transition-shadow hover:shadow-xl dark:hover:bg-white/[0.05]"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+                }}
+                style={{ ["--c" as string]: color }}
+                className="tint-card card-hover group flex flex-col p-6"
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-zala-orange/10 text-zala-orange transition-colors group-hover:bg-zala-orange group-hover:text-white">
-                  <Icon size={22} />
+                {/* Mini illustration */}
+                <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-2xl bg-surface/70">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-6 -top-6 h-24 w-24 rounded-full opacity-20 blur-xl"
+                    style={{ background: color }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-3 left-4 h-2 w-16 rounded-full opacity-25"
+                    style={{ background: color }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-3 left-4 mb-4 h-2 w-10 rounded-full opacity-15"
+                    style={{ background: color }}
+                  />
+                  <span
+                    className="relative flex h-16 w-16 items-center justify-center rounded-2xl text-white transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                    style={{
+                      background: `linear-gradient(135deg, ${color}, color-mix(in srgb, ${color} 55%, #0b1033))`,
+                      boxShadow: `0 16px 30px -12px ${color}`,
+                    }}
+                  >
+                    <Icon size={30} strokeWidth={1.7} />
+                  </span>
                 </div>
-                <h3 className="mt-5 font-heading text-lg font-semibold text-zala-blue dark:text-white">
+
+                <h3 className="mt-5 font-heading text-lg font-bold text-ink">
                   {service.title}
                 </h3>
-                <p className="mt-2 font-body text-sm leading-relaxed text-zala-blue/70 dark:text-white/60">
+                <p className="mt-2 flex-1 text-sm leading-7 text-muted-ink">
                   {service.description}
                 </p>
-                <div className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-zala-orange uppercase tracking-wide">
-                  {service.tag}
+
+                <div className="mt-5 flex items-center justify-between">
+                  <span
+                    className="rounded-full px-3 py-1 text-xs font-semibold"
+                    style={{
+                      color,
+                      background: `color-mix(in srgb, ${color} 12%, transparent)`,
+                    }}
+                  >
+                    {service.tag}
+                  </span>
+
+                  <a
+                    href="#contact"
+                    aria-label={service.title}
+                    className="flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:translate-x-1"
+                    style={{ background: color }}
+                  >
+                    <ArrowRight size={16} />
+                  </a>
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </motion.div>

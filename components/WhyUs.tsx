@@ -1,45 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Shield, Cpu, Zap, Users } from "lucide-react";
+import { Code2, Cpu, Shield, Users, Zap } from "lucide-react";
+
+import SectionHeading from "@/components/SectionHeading";
 import { usePrefs } from "@/components/Preferences";
 
 const icons = [Code2, Shield, Cpu, Zap, Users];
+const colors = ["#2F6BFF", "#6D4DF0", "#14B8A6", "#FF7A3D", "#EC4899"];
 
 export default function WhyUs() {
   const { t } = usePrefs();
 
   return (
-    <section id="a-propos" className="section-padding bg-zala-cream dark:bg-zala-blue relative overflow-hidden transition-colors duration-300">
-      <div className="section-container relative z-10">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <span className="section-eyebrow">{t.whyUs.eyebrow}</span>
-          <h2 className="mt-4 font-heading text-3xl font-bold text-zala-blue dark:text-white sm:text-4xl">
-            {t.whyUs.title}
-          </h2>
-        </div>
+    <section id="a-propos" className="section-padding bg-soft">
+      <div className="section-container">
+        <SectionHeading eyebrow={t.whyUs.eyebrow} title={t.whyUs.title} />
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {t.whyUs.items.map((reason, index) => {
-            const Icon = icons[index];
+            const Icon = icons[index % icons.length];
+            const color = colors[index % colors.length];
+            // 3 cartes en haut, 2 plus larges en bas
+            const span = index < 3 ? "lg:col-span-2" : "lg:col-span-3";
+
             return (
               <motion.div
                 key={reason.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-2xl border border-zala-blue/5 dark:border-white/10 bg-white dark:bg-white/[0.02] p-8 shadow-sm dark:shadow-glass transition-all hover:bg-white dark:hover:bg-white/[0.05] hover:border-zala-orange/30"
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                className={`card card-hover flex gap-5 p-6 ${span}`}
               >
-                <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-zala-orange/10 text-zala-orange">
-                  <Icon size={24} />
+                <span
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white"
+                  style={{ background: color }}
+                >
+                  <Icon size={22} />
+                </span>
+                <div>
+                  <h3 className="font-heading text-base font-bold text-ink">{reason.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-muted-ink">{reason.description}</p>
                 </div>
-                <h3 className="mt-6 font-heading text-xl font-semibold text-zala-blue dark:text-white">
-                  {reason.title}
-                </h3>
-                <p className="mt-3 font-body text-sm text-zala-blue/70 dark:text-white/60 leading-relaxed">
-                  {reason.description}
-                </p>
               </motion.div>
             );
           })}

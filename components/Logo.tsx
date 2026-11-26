@@ -1,22 +1,32 @@
+"use client";
+
 import Image from "next/image";
 import clsx from "clsx";
+import { usePrefs } from "./Preferences";
 
 interface LogoProps {
   className?: string;
 }
 
 export default function Logo({ className }: LogoProps) {
+  const { theme } = usePrefs();
+
+  const logoSrc = theme === "dark" ? "/sombre.png" : "/zala.png";
+
   return (
-    <span className={clsx("inline-flex items-center select-none", className)}>
+    <span
+      className={clsx(
+        "inline-flex items-center select-none",
+        className
+      )}
+    >
       <Image
-        src="/zala.png"
-        alt="Zala Tech Logo"
-        width={300}
-        height={100}
-        // Suppression du scale et de l'overflow. 
-        // On garde une hauteur de 40px (h-10) sur mobile et 48px (h-12) sur PC.
-        className="object-contain w-auto h-10 md:h-12" 
+        src={logoSrc}
+        alt="Zala Tech"
+        width={220}
+        height={75}
         priority
+        className="h-9 w-auto object-contain transition-opacity duration-300 sm:h-10"
       />
     </span>
   );

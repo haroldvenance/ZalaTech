@@ -12,6 +12,7 @@ const fr = {
     team: "Équipe",
     vision: "Projection",
     contact: "Contact",
+    work: "Réalisations",
     cta: "Démarrer un projet",
   },
   hero: {
@@ -20,6 +21,13 @@ const fr = {
     subtitle: "Zala Tech conçoit des logiciels sûrs et évolutifs à l'intersection de la Data/IA, de la sécurité applicative et de la blockchain. Nous transformons des problèmes complexes en architectures robustes.",
     cta: "Découvrir notre expertise",
     tags: ["Python & Rust", "LLMs / RAG", "Cybersécurité", "Solidity", "Cloud"],
+    eyebrow: "Idées · Innovation · Impact",
+    titleLead: "Transformer vos idées en",
+    titleAccentA: "Excellence",
+    titleAccentB: "numérique",
+    ctaPrimary: "Explorer nos réalisations",
+    ctaSecondary: "Notre méthode",
+    floatBadge: "Nous bâtissons des solutions à impact",
   },
   services: {
     eyebrow: "Nos services",
@@ -63,6 +71,7 @@ const fr = {
     title: "Des architectures, pas seulement des promesses",
     seeMore: "Voir les 20 projets",
     seeLess: "Voir moins",
+    all: "Tous",
     explore: "Explorer l'étude de cas",
     modalIndex: "ÉTUDE DE CAS",
     close: "Fermer",
@@ -149,10 +158,48 @@ const fr = {
       { quote: "Les smart contracts développés pour notre système de certification sont robustes et ont passé tous les tests d'audit.", author: "Directeur des Systèmes d'Information", business: "Institution académique" }
     ]
   },
+  features: {
+    items: [
+      { title: "Solutions évolutives", description: "Conçues pour grandir avec votre activité, sans effort." },
+      { title: "Haute performance", description: "Optimisées pour la vitesse, la sécurité et la fiabilité." },
+      { title: "Centré utilisateur", description: "Des expériences fluides et agréables à utiliser." },
+      { title: "Support de bout en bout", description: "De l'idée au déploiement, et au-delà." }
+    ]
+  },
+  stats: {
+    items: [
+      { value: 20, suffix: "+", label: "Projets réalisés" },
+      { value: 5, suffix: "", label: "Domaines d'expertise" },
+      { value: 6, suffix: "", label: "Services clés" },
+      { value: 100, suffix: " %", label: "Sécurité dès la conception" }
+    ]
+  },
+  techStack: {
+    eyebrow: "Technologies",
+    title: "Une stack éprouvée, pensée pour la performance",
+    subtitle: "Des outils modernes, choisis pour leur fiabilité, leur vitesse et leur sécurité."
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Questions fréquentes",
+    subtitle: "Les réponses aux questions que l'on nous pose le plus souvent avant de démarrer un projet.",
+    items: [
+      { q: "Quels types de projets réalisez-vous ?", a: "Nous concevons des APIs et microservices, des solutions d'IA (LLMs, RAG), des audits de sécurité, des smart contracts et des pipelines de données, du prototype à la mise en production." },
+      { q: "Comment démarre une collaboration ?", a: "Tout commence par un échange (WhatsApp, e-mail ou appel) pour comprendre votre besoin. Nous réalisons ensuite un audit, puis nous vous proposons une architecture et un plan d'action clairs." },
+      { q: "Comment sont établis les tarifs ?", a: "Chaque projet est unique : nous établissons un devis sur mesure selon le périmètre, la complexité et les délais, après analyse de votre besoin." },
+      { q: "La sécurité est-elle prise en compte dès le départ ?", a: "Oui. Nous appliquons une approche « secure by design » : authentification forte, chiffrement des données sensibles et revue de sécurité à chaque étape." },
+      { q: "Proposez-vous un suivi après la livraison ?", a: "Oui. Monitoring, maintenance et évolutions font partie de notre pipeline pour que votre solution reste performante dans le temps." },
+      { q: "Pouvez-vous travailler à distance ?", a: "Oui. Nous collaborons à distance avec des points d'avancement réguliers et des outils de suivi partagés." }
+    ]
+  },
   ctaBanner: {
     title: "Prêt à bâtir votre prochain système ?",
     subtitle: "Discutons de vos défis techniques. Que ce soit pour une architecture Cloud, une intégration IA ou une sécurisation d'API, nous avons l'expertise requise.",
-    cta: "Démarrer la discussion"
+    cta: "Démarrer la discussion",
+    lineA: "Votre vision. Notre expertise.",
+    lineB: "Des possibilités infinies.",
+    lineC: "Construisons ensemble quelque chose d'extraordinaire.",
+    talk: "Parlons-en"
   },
   contact: {
     eyebrow: "Contact",
@@ -192,6 +239,7 @@ const en: typeof fr = {
     team: "Team",
     vision: "Vision",
     contact: "Contact",
+    work: "Work",
     cta: "Start a project",
   },
   hero: {
@@ -200,6 +248,13 @@ const en: typeof fr = {
     subtitle: "Zala Tech engineers secure and scalable software at the intersection of Data/AI, application security, and blockchain. We turn complex problems into robust architectures.",
     cta: "Discover our expertise",
     tags: ["Python & Rust", "LLMs / RAG", "Cybersecurity", "Solidity", "Cloud"],
+    eyebrow: "Ideas · Innovation · Impact",
+    titleLead: "Transforming ideas into",
+    titleAccentA: "Digital",
+    titleAccentB: "Excellence",
+    ctaPrimary: "Explore our work",
+    ctaSecondary: "Our method",
+    floatBadge: "We build impactful solutions",
   },
   services: {
     eyebrow: "Our services",
@@ -243,6 +298,7 @@ const en: typeof fr = {
     title: "Architectures, not just promises",
     seeMore: "See all 20 projects",
     seeLess: "See less",
+    all: "All",
     explore: "Explore case study",
     modalIndex: "CASE STUDY",
     close: "Close",
@@ -329,10 +385,48 @@ const en: typeof fr = {
       { quote: "The smart contracts developed for our certification system are robust and passed all audit tests.", author: "Chief Information Officer", business: "Academic Institution" }
     ]
   },
+  features: {
+    items: [
+      { title: "Scalable solutions", description: "Built to grow with your business, effortlessly." },
+      { title: "High performance", description: "Optimized for speed, security and reliability." },
+      { title: "User-centric", description: "Designed for seamless and delightful experiences." },
+      { title: "End-to-end support", description: "From idea to deployment and beyond." }
+    ]
+  },
+  stats: {
+    items: [
+      { value: 20, suffix: "+", label: "Projects delivered" },
+      { value: 5, suffix: "", label: "Areas of expertise" },
+      { value: 6, suffix: "", label: "Core services" },
+      { value: 100, suffix: " %", label: "Security by design" }
+    ]
+  },
+  techStack: {
+    eyebrow: "Technologies",
+    title: "A proven stack built for performance",
+    subtitle: "Modern tools, chosen for reliability, speed and security."
+  },
+  faq: {
+    eyebrow: "FAQ",
+    title: "Frequently asked questions",
+    subtitle: "Answers to the questions we hear most often before a project starts.",
+    items: [
+      { q: "What kinds of projects do you build?", a: "We design APIs and microservices, AI solutions (LLMs, RAG), security audits, smart contracts and data pipelines, from prototype to production." },
+      { q: "How does a collaboration start?", a: "It starts with a conversation (WhatsApp, email or call) to understand your needs. We then run an audit and propose a clear architecture and action plan." },
+      { q: "How is pricing determined?", a: "Every project is unique: we provide a tailored quote based on scope, complexity and timeline, after analysing your needs." },
+      { q: "Is security considered from the start?", a: "Yes. We follow a secure-by-design approach: strong authentication, encryption of sensitive data and a security review at every stage." },
+      { q: "Do you offer support after delivery?", a: "Yes. Monitoring, maintenance and iterations are part of our pipeline so your solution stays performant over time." },
+      { q: "Can you work remotely?", a: "Yes. We collaborate remotely with regular progress updates and shared tracking tools." }
+    ]
+  },
   ctaBanner: {
     title: "Ready to build your next system?",
     subtitle: "Let's discuss your technical challenges. Whether it's Cloud architecture, AI integration, or API security, we have the expertise.",
-    cta: "Start the discussion"
+    cta: "Start the discussion",
+    lineA: "Your vision. Our expertise.",
+    lineB: "Endless possibilities.",
+    lineC: "Let's build something extraordinary together.",
+    talk: "Let's talk"
   },
   contact: {
     eyebrow: "Contact",

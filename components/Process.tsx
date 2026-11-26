@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, FileCode2, Cpu, ShieldCheck, Send, LineChart } from "lucide-react";
+import { FileCode2, Cpu, LineChart, Search, Send, ShieldCheck } from "lucide-react";
+
+import SectionHeading from "@/components/SectionHeading";
 import { usePrefs } from "@/components/Preferences";
 
 const icons = [Search, FileCode2, Cpu, ShieldCheck, Send, LineChart];
@@ -10,47 +12,44 @@ export default function Process() {
   const { t } = usePrefs();
 
   return (
-    <section className="section-padding bg-white dark:bg-zala-blue-light/10 border-y border-zala-blue/5 dark:border-white/5 transition-colors duration-300">
+    <section id="methode" className="section-padding bg-soft">
       <div className="section-container">
-        <div className="mx-auto max-w-2xl text-center mb-16">
-          <span className="section-eyebrow">{t.process.eyebrow}</span>
-          <h2 className="mt-4 font-heading text-3xl font-bold text-zala-blue dark:text-white sm:text-4xl">
-            {t.process.title}
-          </h2>
-        </div>
+        <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
 
-        <div className="relative">
-          {/* Ligne horizontale lumineuse (desktop) */}
-          <div className="absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-zala-orange/30 to-transparent dark:via-zala-orange/50 lg:block" />
+        <div className="relative mt-16">
+          <div
+            aria-hidden="true"
+            className="absolute left-[8%] right-[8%] top-8 hidden h-0.5 bg-gradient-to-r from-[var(--brand)] via-[var(--brand-2)] to-[var(--brand-3)] opacity-40 lg:block"
+          />
 
-          <div className="grid gap-10 lg:grid-cols-6 lg:gap-4">
+          <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4">
             {t.process.items.map((step, index) => {
               const Icon = icons[index];
+
               return (
-                <motion.div
+                <motion.li
                   key={step.title}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="relative flex flex-col items-center text-center group"
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="relative flex flex-col items-center text-center"
                 >
-                  <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-zala-cream dark:bg-zala-blue border border-zala-blue/10 dark:border-white/10 text-white shadow-sm dark:shadow-glass transition-all group-hover:border-zala-orange group-hover:shadow-glow">
-                    <Icon size={24} className="text-zala-orange" />
-                  </div>
-                  <span className="mt-4 font-mono text-xs text-zala-orange">
-                    0{index + 1}
+                  <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--brand)] text-white shadow-[0_14px_28px_-10px_var(--brand)]">
+                    <Icon size={25} />
+                    <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-surface text-[11px] font-bold text-[var(--brand)]">
+                      {index + 1}
+                    </span>
                   </span>
-                  <h3 className="mt-1 font-heading text-lg font-semibold text-zala-blue dark:text-white">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 font-body text-xs text-zala-blue/60 dark:text-white/50">
+
+                  <h3 className="mt-5 font-heading text-base font-bold text-ink">{step.title}</h3>
+                  <p className="mt-2 max-w-[13rem] text-sm leading-6 text-muted-ink">
                     {step.description}
                   </p>
-                </motion.div>
+                </motion.li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

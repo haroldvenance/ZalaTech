@@ -2,53 +2,242 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   ZALA TECH - DESIGN SYSTEM
+   Palette inspirée de la maquette : violet, bleu, navy + touches orange.
+   Tout passe par des variables : le mode sombre se règle ici.
+======================================== */
+
+:root {
+  --bg: #f8f9ff;
+  --bg-soft: #f0f2ff;
+  --surface: #ffffff;
+  --ink: #0b1033;
+  --muted: #565d7c;
+  --line: rgba(11, 16, 51, 0.09);
+  --nav: rgba(255, 255, 255, 0.82);
+
+  --brand: #5b3fe4;      /* violet */
+  --brand-2: #2f6bff;    /* bleu */
+  --brand-3: #14b8c4;    /* turquoise */
+  --accent: #ff7a3d;     /* orange */
+  --navy: #0b1033;
+
+  --shadow-sm: 0 2px 10px rgba(30, 30, 90, 0.06);
+  --shadow-md: 0 14px 40px -14px rgba(50, 40, 140, 0.22);
+  --shadow-lg: 0 30px 70px -24px rgba(50, 40, 140, 0.35);
+}
+
+.dark {
+  --bg: #090d26;
+  --bg-soft: #0e1333;
+  --surface: #131943;
+  --ink: #f4f5ff;
+  --muted: #a3a9cc;
+  --line: rgba(255, 255, 255, 0.1);
+  --nav: rgba(9, 13, 38, 0.82);
+
+  --brand: #8b73ff;
+  --brand-2: #5b8bff;
+  --brand-3: #35d0da;
+  --accent: #ff8f5c;
+  --navy: #0b1033;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 40px -14px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* ========================================
+   BASE
+======================================== */
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background-color: #0B1120;
-  color: #F8FAFC;
-  /* Ajout d'un motif de grille en arrière-plan */
-  background-image: 
-    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
 }
 
 ::selection {
-  background-color: #F97316;
-  color: #ffffff;
+  background-color: var(--brand);
+  color: #fff;
 }
 
-/* Scrollbar sombre */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B1120;
+  background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: color-mix(in srgb, var(--brand) 40%, var(--bg));
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #F97316;
+
+a {
+  transition: color 0.2s ease;
 }
 
-.section-eyebrow {
-  @apply inline-flex items-center gap-2 text-xs font-mono font-semibold tracking-[0.2em] uppercase text-zala-orange;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
 }
+
+/* ========================================
+   MISE EN PAGE
+======================================== */
 
 .section-container {
   @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
 }
 
 .section-padding {
-  @apply py-20 md:py-28;
+  @apply py-16 md:py-24;
 }
 
-/* Effet de verre pour les cartes */
-.glass-card {
-  @apply bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl;
+/* ========================================
+   COULEURS UTILITAIRES (suivent le thème)
+======================================== */
+
+.bg-page { background-color: var(--bg); }
+.bg-soft { background-color: var(--bg-soft); }
+.bg-surface { background-color: var(--surface); }
+.text-ink { color: var(--ink); }
+.text-muted-ink { color: var(--muted); }
+.text-brand { color: var(--brand); }
+.border-line { border-color: var(--line); }
+
+.gradient-text {
+  background-image: linear-gradient(100deg, var(--brand) 0%, var(--brand-2) 55%, var(--brand-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ========================================
+   CARTES & BOUTONS
+======================================== */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--brand) 35%, var(--line));
+}
+
+/* Carte colorée (pastel dérivé d'une couleur --c) */
+.tint-card {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--c) 14%, var(--surface)),
+    color-mix(in srgb, var(--c) 3%, var(--surface))
+  );
+  border: 1px solid color-mix(in srgb, var(--c) 16%, var(--line));
+  border-radius: 1.25rem;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(11, 16, 51, 0.6);
+}
+.dark .btn-navy {
+  background: #fff;
+  color: var(--navy);
+}
+
+.btn-brand {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--brand) 80%, transparent);
+}
+.btn-brand:hover {
+  background: color-mix(in srgb, var(--brand) 88%, #000);
+}
+
+.btn-ghost {
+  color: var(--ink);
+}
+
+/* ========================================
+   TITRES DE SECTION
+======================================== */
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase;
+  color: var(--brand);
+}
+
+.heading-lines::before,
+.heading-lines::after {
+  content: "";
+  display: none;
+  height: 2px;
+  width: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--brand));
+}
+.heading-lines::after {
+  background: linear-gradient(270deg, transparent, var(--brand));
+}
+@media (min-width: 640px) {
+  .heading-lines::before,
+  .heading-lines::after { display: block; }
+}
+
+/* ========================================
+   ANIMATIONS (désactivées si l'utilisateur le demande)
+======================================== */
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes flame {
+  0%, 100% { transform: scaleY(1); opacity: 0.95; }
+  50% { transform: scaleY(1.18); opacity: 1; }
+}
+@keyframes orbit-dash {
+  to { stroke-dashoffset: -60; }
+}
+
+.float-a { animation: float-y 6s ease-in-out infinite; }
+.float-b { animation: float-y 7.5s ease-in-out infinite 0.8s; }
+.float-c { animation: float-y 5.5s ease-in-out infinite 1.6s; }
+.svg-float { transform-box: fill-box; transform-origin: center; }
+.flame { transform-box: fill-box; transform-origin: top center; animation: flame 0.9s ease-in-out infinite; }
+.orbit { animation: orbit-dash 6s linear infinite; }
+.marquee-track { animation: marquee 38s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b, .float-c, .flame, .orbit, .marquee-track {
+    animation: none;
+  }
+  html { scroll-behavior: auto; }
 }

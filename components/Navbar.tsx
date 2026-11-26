@@ -2,54 +2,76 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import clsx from "clsx";
+import { ArrowRight, Menu, X } from "lucide-react";
+
 import Logo from "@/components/Logo";
-import { usePrefs } from "@/components/Preferences";
 import Controls from "@/components/Controls";
+import { usePrefs } from "@/components/Preferences";
 
 export default function Navbar() {
   const { t } = usePrefs();
+
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const NAV_LINKS = [
-    { label: t.nav.home, href: "#accueil" },
-    { label: t.nav.expertise, href: "#expertise" },
+  const links = [
     { label: t.nav.services, href: "#services" },
-    { label: t.nav.team, href: "#equipe" },
+    { label: t.nav.expertise, href: "#expertise" },
+    { label: t.nav.work, href: "#realisations" },
+    { label: t.nav.about, href: "#a-propos" },
     { label: t.nav.contact, href: "#contact" },
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => setIsOpen(false);
+
   return (
-    <header className="fixed top-0 z-50 w-full px-4 pt-4 transition-all duration-300">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <nav
-        className={clsx(
-          "mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-6 py-4 transition-all duration-300",
+        aria-label="Navigation principale"
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-5 py-3 transition-all duration-300 ${
           scrolled
-            ? "bg-white/80 dark:bg-zala-blue/80 backdrop-blur-md border border-zala-blue/10 dark:border-white/10 shadow-lg"
-            : "bg-transparent"
-        )}
+            ? "border-line bg-[var(--nav)] shadow-lg backdrop-blur-xl"
+            : "border-transparent bg-transparent"
+        }`}
       >
-        <a href="#accueil" aria-label="Zala Tech">
-          {/* Suppression de la prop variant */}
+        <a
+          href="#accueil"
+          aria-label="Zala Tech - Accueil"
+          onClick={closeMenu}
+          className="relative z-10"
+        >
           <Logo />
         </a>
 
-        {/* Desktop links */}
         <ul className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="font-mono text-xs uppercase tracking-wider text-zala-blue/70 dark:text-white/70 transition-colors hover:text-zala-orange dark:hover:text-zala-orange"
+                className="text-sm font-medium text-ink/75 hover:text-[var(--brand)]"
               >
                 {link.label}
               </a>
@@ -59,49 +81,78 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-4 lg:flex">
           <Controls />
+
           <a
             href="#contact"
-            className="rounded-full bg-zala-orange px-6 py-2.5 font-body text-sm font-semibold text-white shadow-glow transition-transform hover:scale-105"
+            className="btn btn-brand !rounded-xl !py-2.5 pl-5 pr-3"
           >
             {t.nav.cta}
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[var(--brand)]">
+              <ArrowRight size={14} />
+            </span>
           </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          onClick={() => setIsOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-zala-blue dark:text-white lg:hidden"
+          type="button"
+          aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsOpen((open) => !open)}
+          className="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink lg:hidden"
         >
-          {isOpen ? <X size={26} /> : <Menu size={26} />}
+          {isOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </nav>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute left-4 right-4 top-24 z-40 rounded-2xl bg-white dark:bg-zala-blue/95 backdrop-blur-xl border border-zala-blue/10 dark:border-white/10 p-8 shadow-2xl lg:hidden"
-          >
-            <div className="mb-6 flex justify-center">
-              <Controls />
-            </div>
-            <ul className="flex flex-col items-center gap-6">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className="font-heading text-xl font-semibold text-zala-blue dark:text-white hover:text-zala-orange dark:hover:text-zala-orange"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+          <>
+            <motion.button
+              type="button"
+              aria-label="Fermer le menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeMenu}
+              className="fixed inset-0 -z-10 bg-black/40 backdrop-blur-[2px] lg:hidden"
+            />
+
+            <motion.div
+              id="mobile-menu"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="absolute left-4 right-4 top-20 rounded-2xl border border-line bg-surface p-6 shadow-2xl lg:hidden"
+            >
+              <ul className="space-y-5">
+                {links.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={closeMenu}
+                      className="block text-base font-medium text-ink/85 hover:text-[var(--brand)]"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 border-t border-line pt-5">
+                <Controls />
+              </div>
+
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="btn btn-brand mt-5 w-full"
+              >
+                {t.nav.cta}
+              </a>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>

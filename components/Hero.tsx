@@ -1,8 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
+
+import HeroIllustration from "@/components/HeroIllustration";
 import { usePrefs } from "@/components/Preferences";
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
 
 export default function Hero() {
   const { t } = usePrefs();
@@ -10,101 +22,110 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      className="relative flex min-h-screen items-center overflow-hidden bg-zala-cream dark:bg-zala-gradient pt-20 transition-colors duration-300"
+      className="relative overflow-hidden bg-page pb-20 pt-28 sm:pt-32 lg:pb-28"
     >
+      {/* Ambiance : halos doux + trame de points (comme sur la maquette) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute right-[8%] top-[18%] h-40 w-40 rounded-full bg-zala-orange/10 blur-2xl animate-float-slow" />
-        <div className="absolute bottom-[12%] left-[12%] h-56 w-56 rounded-full bg-zala-blue/5 dark:bg-white/5 blur-3xl animate-float" />
-        <div className="absolute inset-0 bg-zala-radial" />
+        <div className="absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-[var(--brand)]/10 blur-[110px]" />
+        <div className="absolute right-[-12%] top-[8%] h-[520px] w-[520px] rounded-full bg-[var(--brand-2)]/10 blur-[120px]" />
+        <div className="absolute right-8 top-28 hidden h-24 w-24 opacity-30 [background-image:radial-gradient(var(--brand)_1.3px,transparent_1.3px)] [background-size:12px_12px] md:block" />
       </div>
 
-      <div className="section-container relative z-10 grid gap-14 py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div>
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="section-eyebrow bg-zala-orange/10 dark:bg-white/5 rounded-full px-4 py-1.5 text-zala-orange dark:text-white/90"
+      <div className="section-container relative z-10 grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-6">
+        {/* Texte */}
+        <motion.div variants={container} initial="hidden" animate="show">
+          <motion.p
+            variants={item}
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]"
           >
-            {t.hero.badge}
-          </motion.span>
+            {t.hero.eyebrow}
+          </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-6 font-heading text-4xl font-bold leading-[1.08] text-zala-blue dark:text-white sm:text-5xl lg:text-6xl"
+            variants={item}
+            className="mt-5 font-heading text-[2.6rem] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-6xl xl:text-[4.4rem]"
           >
-            {t.hero.title}
+            <span className="block">{t.hero.titleLead}</span>
+            <span className="block text-[var(--brand)]">{t.hero.titleAccentA}</span>
+            <span
+              className="block bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  "linear-gradient(95deg, var(--brand-2), var(--brand-3))",
+              }}
+            >
+              {t.hero.titleAccentB}
+            </span>
           </motion.h1>
 
+          <motion.svg
+            variants={item}
+            aria-hidden="true"
+            viewBox="0 0 60 12"
+            className="mt-4 h-3 w-14 text-[var(--brand)]"
+            fill="none"
+          >
+            <path
+              d="M2 6 Q9 -1 16 6 T30 6 T44 6 T58 6"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </motion.svg>
+
           <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-6 max-w-xl font-body text-lg leading-relaxed text-zala-blue/70 dark:text-white/80"
+            variants={item}
+            className="mt-6 max-w-lg text-base leading-8 text-muted-ink sm:text-lg"
           >
             {t.hero.subtitle}
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.34 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
-            <a
-              href="#expertise"
-              className="group inline-flex items-center gap-2 rounded-full bg-zala-orange px-7 py-3.5 font-body font-semibold text-white shadow-glow transition-all hover:scale-105"
-            >
-              {t.hero.cta}
-              <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-5">
+            <a href="#realisations" className="btn btn-navy">
+              {t.hero.ctaPrimary}
+              <ArrowRight size={17} />
             </a>
-            {/* Le bouton CV a été supprimé ici */}
+
+            <a
+              href="#methode"
+              className="group inline-flex items-center gap-3 text-sm font-semibold text-ink"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[var(--brand)] text-[var(--brand)] transition-colors group-hover:bg-[var(--brand)] group-hover:text-white">
+                <Play size={15} fill="currentColor" />
+              </span>
+              {t.hero.ctaSecondary}
+            </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="mt-8 flex flex-wrap gap-2"
-          >
+          <motion.ul variants={item} className="mt-9 flex flex-wrap gap-2">
             {t.hero.tags.map((tag) => (
-              <span
+              <li
                 key={tag}
-                className="rounded-full border border-zala-blue/10 dark:border-white/15 bg-white dark:bg-white/5 px-3.5 py-1.5 font-body text-xs font-medium text-zala-blue/70 dark:text-white/70 backdrop-blur-sm"
+                className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted-ink"
               >
                 {tag}
-              </span>
+              </li>
             ))}
-          </motion.div>
-        </div>
+          </motion.ul>
+        </motion.div>
 
+        {/* Illustration */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          className="relative mx-auto hidden w-full max-w-md lg:block"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="relative mx-auto w-full max-w-[560px]"
         >
-          <motion.div
-            animate={{ y: [0, -16, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-2xl border border-zala-blue/10 dark:border-white/10 bg-white/50 dark:bg-[#0a1120]/80 p-6 shadow-xl dark:shadow-2xl backdrop-blur-md"
-          >
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-red-500/80" />
-              <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-              <span className="h-3 w-3 rounded-full bg-green-500/80" />
-              <span className="ml-2 text-xs text-zala-blue/40 dark:text-white/40 font-mono">~/zala-tech/deploy</span>
+          <HeroIllustration />
+
+          <div className="float-c absolute right-0 top-0 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[var(--brand)]/50 bg-surface p-4 text-center shadow-[var(--shadow-md)] sm:h-32 sm:w-32">
+            <div>
+              <Sparkles size={14} className="mx-auto mb-1 text-[var(--brand)]" />
+              <p className="text-[11px] font-bold leading-tight text-ink sm:text-xs">
+                {t.hero.floatBadge}
+              </p>
             </div>
-            <div className="mt-6 space-y-3 font-mono text-xs text-zala-blue/70 dark:text-white/70">
-              <p><span className="text-zala-orange">➜</span> Initializing AI engine...</p>
-              <p><span className="text-green-500">✓</span> RAG pipeline connected</p>
-              <p><span className="text-green-500">✓</span> Security audit passed</p>
-              <p><span className="text-green-500">✓</span> Smart contracts deployed</p>
-              <p className="mt-4 animate-pulse"><span className="text-zala-orange">➜</span> Mission accomplished_</p>
-            </div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

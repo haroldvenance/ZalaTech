@@ -1,20 +1,45 @@
-// Centralised brand + contact constants so every component references
-// a single source of truth (avoids drift between Navbar, Hero, Footer, etc.)
+
+/**
+ * ZALA TECH
+ * Central brand and contact configuration.
+ */
 
 export const WHATSAPP_NUMBER = "242064426075";
+
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}`;
+
 export const PHONE_DISPLAY = "+242 06 442 60 75";
 
-// Nouveaux emails
 export const EMAIL = "zalatechentreprise@gmail.com";
+
 export const SECONDARY_EMAIL = "venanceharold@gmail.com";
 
+/**
+ * Main navigation
+ * Keep section IDs synchronized with the page components.
+ */
+
 export const NAV_LINKS = [
-  { label: "Accueil", href: "#accueil" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Services", href: "#services" },
-  { label: "À propos", href: "#a-propos" },
-  { label: "Équipe", href: "#equipe" },
-  { label: "Projection", href: "#projection" },
-  { label: "Contact", href: "#contact" },
+  { key: "services", href: "#services" },
+  { key: "expertise", href: "#expertise" },
+  { key: "work", href: "#realisations" },
+  { key: "about", href: "#a-propos" },
+  { key: "contact", href: "#contact" },
 ] as const;
+
+/**
+ * Brand identity
+ */
+
+export const BRAND = {
+  name: "Zala Tech",
+  domain: "zalatech.net",
+  website: "https://zalatech.net",
+  colors: {
+    navy: "#0B1033",
+    violet: "#5B3FE4",
+    blue: "#2F6BFF",
+    orange: "#FF7A3D",
+    white: "#FFFFFF",
+  },
+} as const;
