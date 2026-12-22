@@ -10,7 +10,7 @@ const baseUrl = "https://www.zalatech.net";
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
 
-  title: { default: "ZALATECH | Solutions numériques, IA & cybersécurité à Brazzaville", template: "%s | ZALATECH" },
+  title: { default: "ZALATECH Congo | Solutions numériques à Brazzaville", template: "%s | ZALATECH Congo" },
 
   description:
     "Basée à Brazzaville, ZALATECH accompagne entreprises et institutions en data, intelligence artificielle, logiciels métier, cybersécurité, Cloud, blockchain et formation.",
@@ -26,17 +26,20 @@ export const metadata: Metadata = {
   // Favicon : icône carrée affichée dans l'onglet du navigateur,
   // les favoris et (via Google) à côté du nom du site dans les résultats.
   icons: {
-    icon: [{ url: "/faviconcarre.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/faviconcarre.png",
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "48x48" },
+      { url: "/faviconcarre.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/icon.png",
     apple: "/faviconcarre.png",
   },
 
   openGraph: {
-    title: "ZALATECH | Ingénierie numérique à Brazzaville",
+    title: "ZALATECH Congo | Ingénierie numérique à Brazzaville",
     description:
       "Data, IA, logiciels métier, cybersécurité, Cloud, blockchain et formation pour les entreprises et institutions.",
     url: baseUrl,
-    siteName: "Zala Tech",
+    siteName: "ZALATECH Congo",
     images: [
       {
         url: "/og-image.jpg",
@@ -51,7 +54,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "ZALATECH | Ingénierie numérique à Brazzaville",
+    title: "ZALATECH Congo | Ingénierie numérique à Brazzaville",
     description: "Data, IA, logiciels métier, cybersécurité, Cloud, blockchain et formation pour les entreprises et institutions.",
     images: ["/og-image.jpg"],
   },
@@ -62,12 +65,12 @@ export const metadata: Metadata = {
 const siteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Zala Tech",
-  alternateName: ["ZalaTech", "Zala Tech Congo"],
+  name: "ZALATECH Congo",
+  alternateName: ["ZALATECH", "Zala Tech Brazzaville"],
   url: baseUrl,
   inLanguage: ["fr-CG", "en"],
 };
-const organizationSchema = { "@context": "https://schema.org", "@type": "Organization", name: "ZALATECH", url: baseUrl, logo: `${baseUrl}/LogoZALATECH.png`, email: "contact@zalatech.net", telephone: "+242064426075", address: { "@type": "PostalAddress", addressLocality: "Brazzaville", addressCountry: "CG" } };
+const organizationSchema = { "@context": "https://schema.org", "@type": "Organization", name: "ZALATECH Congo", alternateName: "ZALATECH", url: baseUrl, logo: `${baseUrl}/LogoZALATECH.png`, email: "contact@zalatech.net", telephone: "+242064426075", address: { "@type": "PostalAddress", addressLocality: "Brazzaville", addressCountry: "CG" } };
 
 const initTheme = `
 (function() {

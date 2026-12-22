@@ -52,8 +52,8 @@ export default function Navbar() {
         aria-label="Navigation principale"
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 sm:px-6 sm:py-3 transition-all duration-300 ${
           scrolled
-            ? "border-line bg-[var(--nav)] shadow-[0_10px_35px_-22px_rgba(11,16,51,.45)] backdrop-blur-xl"
-            : "border-line/70 bg-surface/85 shadow-sm backdrop-blur-lg"
+            ? "border-line bg-surface shadow-[0_10px_35px_-22px_rgba(11,16,51,.45)]"
+            : "border-line bg-surface shadow-sm"
         }`}
       >
         <a
@@ -123,23 +123,26 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="absolute left-3 right-3 top-[4.5rem] rounded-2xl border border-line bg-surface p-5 shadow-2xl sm:left-5 sm:right-5 lg:hidden"
+              className="absolute left-3 right-3 top-[4.5rem] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-2xl sm:left-5 sm:right-5 lg:hidden"
             >
-              <ul className="space-y-5">
+              <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-ink">{t.footer.navTitle}</p>
+              <ul className="divide-y divide-line">
                 {links.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block text-base font-medium text-ink/85 hover:text-[var(--brand)]"
+                      className="flex min-h-12 items-center justify-between text-sm font-semibold text-ink transition-colors hover:text-[var(--brand)]"
                     >
                       {link.label}
+                      <ArrowRight size={15} className="text-muted-ink" />
                     </a>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-6 border-t border-line pt-5">
+              <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-soft p-3">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-muted-ink">Langue · thème</span>
                 <Controls />
               </div>
 
