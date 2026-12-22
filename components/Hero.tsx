@@ -25,9 +25,9 @@ export default function Hero() {
       className="relative overflow-hidden bg-page pb-20 pt-32 sm:pt-36 lg:pb-32"
     >
       {/* Ambiance : halos doux + trame de points (comme sur la maquette) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-48 top-0 h-[560px] w-[560px] rounded-full bg-[var(--brand)]/[0.07] blur-[130px]" />
-        <div className="absolute -right-40 top-8 h-[600px] w-[600px] rounded-full bg-[var(--brand-2)]/[0.08] blur-[140px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-48 top-0 hidden h-[560px] w-[560px] rounded-full bg-[var(--brand)]/[0.07] blur-[130px] md:block" />
+        <div className="absolute -right-40 top-8 hidden h-[600px] w-[600px] rounded-full bg-[var(--brand-2)]/[0.08] blur-[140px] md:block" />
         <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[var(--line)] to-transparent" />
       </div>
 
