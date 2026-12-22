@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://zalatech.net/sitemap.xml", host: "https://zalatech.net" };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://www.zalatech.net/sitemap.xml", host: "https://www.zalatech.net" };
 }

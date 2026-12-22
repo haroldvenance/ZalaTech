@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://zalatech.net";
+const baseUrl = "https://www.zalatech.net";
 const serviceSlugs = ["donnees-intelligence-decisionnelle", "intelligence-artificielle", "developpement-logiciel-systemes", "cybersecurite", "infrastructures-cloud", "blockchain-web3-cryptomonnaies", "formation"];
 
 export default function sitemap(): MetadataRoute.Sitemap {

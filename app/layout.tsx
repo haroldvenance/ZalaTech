@@ -5,7 +5,7 @@ import "./globals.css";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import { PreferencesProvider } from "@/components/Preferences";
 
-const baseUrl = "https://zalatech.net";
+const baseUrl = "https://www.zalatech.net";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
