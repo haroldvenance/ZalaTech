@@ -16,7 +16,6 @@ export default function Navbar() {
 
   const links = [
     { label: t.nav.services, href: "#services" },
-    { label: t.nav.expertise, href: "#expertise" },
     { label: t.nav.work, href: "#realisations" },
     { label: t.nav.about, href: "#a-propos" },
     { label: t.nav.contact, href: "#contact" },
@@ -48,13 +47,13 @@ export default function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
         aria-label="Navigation principale"
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-5 py-3 transition-all duration-300 ${
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 sm:px-6 sm:py-3 transition-all duration-300 ${
           scrolled
-            ? "border-line bg-[var(--nav)] shadow-lg backdrop-blur-xl"
-            : "border-transparent bg-transparent"
+            ? "border-line bg-[var(--nav)] shadow-[0_10px_35px_-22px_rgba(11,16,51,.45)] backdrop-blur-xl"
+            : "border-line/70 bg-surface/85 shadow-sm backdrop-blur-lg"
         }`}
       >
         <a
@@ -66,12 +65,12 @@ export default function Navbar() {
           <Logo />
         </a>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-1 rounded-full border border-line/70 bg-page/70 p-1 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-sm font-medium text-ink/75 hover:text-[var(--brand)]"
+                className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-ink/70 transition-colors hover:bg-surface hover:text-[var(--brand)]"
               >
                 {link.label}
               </a>
@@ -84,7 +83,7 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="btn btn-brand !rounded-xl !py-2.5 pl-5 pr-3"
+            className="btn btn-brand !rounded-xl !py-2.5 pl-5 pr-3 shadow-md"
           >
             {t.nav.cta}
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[var(--brand)]">
@@ -124,7 +123,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="absolute left-4 right-4 top-20 rounded-2xl border border-line bg-surface p-6 shadow-2xl lg:hidden"
+              className="absolute left-3 right-3 top-[4.5rem] rounded-2xl border border-line bg-surface p-5 shadow-2xl sm:left-5 sm:right-5 lg:hidden"
             >
               <ul className="space-y-5">
                 {links.map((link) => (

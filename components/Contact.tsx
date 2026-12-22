@@ -73,22 +73,24 @@ export default function Contact() {
   return (
     <section id="contact" className="section-padding bg-soft">
       <div className="section-container">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           {/* Informations */}
-          <div>
-            <span className="section-eyebrow">
+          <div className="relative overflow-hidden rounded-3xl bg-[var(--navy)] p-7 text-white shadow-[var(--shadow-lg)] sm:p-9">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#5B3FE4]/30 blur-[90px]" />
+            <div className="relative">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.17em] text-white/75">
               {t.contact.eyebrow}
             </span>
 
-            <h2 className="mt-4 font-heading text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">
+            <h2 className="mt-5 max-w-xl font-heading text-3xl font-bold leading-[1.08] text-white sm:text-4xl">
               {t.contact.title}
             </h2>
 
-            <p className="mt-5 max-w-lg text-base leading-7 text-muted-ink">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-white/70 sm:text-base">
               {t.contact.subtitle}
             </p>
 
-            <div className="mt-8 space-y-3">
+            <div className="mt-8 space-y-2.5">
               {contactItems.map((item) => {
                 const Icon = item.icon;
 
@@ -106,24 +108,24 @@ export default function Contact() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="card card-hover flex items-center gap-4 !rounded-xl p-4"
+                    className="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 transition-colors hover:border-white/20 hover:bg-white/[0.1]"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--brand)] text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[var(--brand)] transition-transform group-hover:scale-105">
                       <Icon size={20} />
                     </div>
 
                     <div>
-                      <p className="text-xs text-muted-ink">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-white/55">
                         {item.label}
                       </p>
-                      <p className="mt-1 text-sm font-semibold text-ink">
+                      <p className="mt-1 text-sm font-semibold text-white">
                         {item.value}
                       </p>
                     </div>
                   </a>
                 );
               })}
-            </div>
+            </div></div>
           </div>
 
           {/* Formulaire */}
@@ -133,9 +135,15 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
             onSubmit={handleSubmit(onSubmit)}
-            className="card p-6 shadow-[var(--shadow-md)] sm:p-8"
+            className="card relative overflow-hidden rounded-3xl p-6 shadow-[var(--shadow-md)] sm:p-8 lg:p-10"
             noValidate
           >
+            <div className="mb-7 border-b border-line pb-5">
+              <span className="section-eyebrow">{t.contact.formEyebrow}</span>
+              <h3 className="mt-2 font-heading text-2xl font-bold text-ink">{t.contact.formTitle}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-ink">{t.contact.formSubtitle}</p>
+            </div>
+
             <div>
               <label
                 htmlFor="contact-name"

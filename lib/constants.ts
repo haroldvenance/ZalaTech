@@ -21,7 +21,6 @@ export const SECONDARY_EMAIL = "venanceharold@gmail.com";
 
 export const NAV_LINKS = [
   { key: "services", href: "#services" },
-  { key: "expertise", href: "#expertise" },
   { key: "work", href: "#realisations" },
   { key: "about", href: "#a-propos" },
   { key: "contact", href: "#contact" },

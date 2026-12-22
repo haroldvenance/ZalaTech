@@ -29,10 +29,13 @@ export default function CaseStudies() {
   return (
     <section id="realisations" className="section-padding bg-page">
       <div className="section-container">
-        <SectionHeading eyebrow={t.projects.eyebrow} title={t.projects.title} />
+        <div className="grid gap-6 border-b border-line pb-8 md:grid-cols-[1fr_0.8fr] md:items-end md:gap-12">
+          <div><span className="section-eyebrow">{t.projects.eyebrow}</span><h2 className="mt-4 max-w-3xl font-heading text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">{t.projects.title}</h2></div>
+          <p className="max-w-xl text-base leading-7 text-muted-ink md:pb-1 md:text-lg">{t.projects.subtitle}</p>
+        </div>
 
         {/* Filtres */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filtrer">
+        <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filtrer">
           {[t.projects.all, ...domains].map((label, i) => {
             const idx = i === 0 ? null : i - 1;
             const isActive = filter === idx;
@@ -68,21 +71,21 @@ export default function CaseStudies() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.25 }}
-                  className="card card-hover flex flex-col overflow-hidden"
+                  className="group card card-hover flex flex-col overflow-hidden"
                 >
                   <div
                     className="h-1.5"
                     style={{ background: `linear-gradient(90deg, ${color}, transparent)` }}
                   />
-                  <div className="flex flex-1 flex-col p-6">
-                    <span
-                      className="w-fit rounded-full px-3 py-1 text-[11px] font-bold"
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-ink">{t.projects.modalIndex}</span><span
+                      className="w-fit rounded-full px-3 py-1 text-[10px] font-bold"
                       style={{ color, background: `color-mix(in srgb, ${color} 12%, transparent)` }}
                     >
                       {project.domain}
-                    </span>
-                    <h3 className="mt-4 font-heading text-lg font-bold text-ink">{project.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-7 text-muted-ink">{project.desc}</p>
+                    </span></div>
+                    <h3 className="mt-5 font-heading text-lg font-bold leading-6 text-ink transition-colors group-hover:text-brand">{project.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-7 text-muted-ink">{project.desc}</p>
 
                     <ul className="mt-5 flex flex-wrap gap-2 border-t border-line pt-4">
                       {project.stack.map((s) => (

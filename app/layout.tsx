@@ -10,10 +10,12 @@ const baseUrl = "https://zalatech.net";
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
 
-  title: "Zala Tech | Solutions Informatiques & Technologies",
+  title: { default: "ZALATECH | Solutions numériques, IA & cybersécurité à Brazzaville", template: "%s | ZALATECH" },
 
   description:
-    "Zala Tech accompagne les entreprises dans leur transformation numérique grâce à des solutions informatiques modernes, sécurisées et évolutives.",
+    "Basée à Brazzaville, ZALATECH accompagne entreprises et institutions en data, intelligence artificielle, logiciels métier, cybersécurité, Cloud, blockchain et formation.",
+  keywords: ["ZALATECH", "développement logiciel", "intelligence artificielle", "data", "cybersécurité", "Cloud", "Blockchain", "formation numérique", "Brazzaville", "Congo"],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 
   applicationName: "Zala Tech",
 
@@ -30,9 +32,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "Zala Tech | Solutions Informatiques & Technologies",
+    title: "ZALATECH | Ingénierie numérique à Brazzaville",
     description:
-      "Des solutions technologiques modernes pour construire, sécuriser et faire évoluer votre activité.",
+      "Data, IA, logiciels métier, cybersécurité, Cloud, blockchain et formation pour les entreprises et institutions.",
     url: baseUrl,
     siteName: "Zala Tech",
     images: [
@@ -43,15 +45,14 @@ export const metadata: Metadata = {
         alt: "Zala Tech - Solutions informatiques",
       },
     ],
-    locale: "fr_FR",
+    locale: "fr_CG",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Zala Tech | Solutions Informatiques",
-    description:
-      "Des solutions technologiques modernes, sécurisées et évolutives.",
+    title: "ZALATECH | Ingénierie numérique à Brazzaville",
+    description: "Data, IA, logiciels métier, cybersécurité, Cloud, blockchain et formation pour les entreprises et institutions.",
     images: ["/og-image.jpg"],
   },
 };
@@ -64,7 +65,9 @@ const siteSchema = {
   name: "Zala Tech",
   alternateName: ["ZalaTech", "Zala Tech Congo"],
   url: baseUrl,
+  inLanguage: ["fr-CG", "en"],
 };
+const organizationSchema = { "@context": "https://schema.org", "@type": "Organization", name: "ZALATECH", url: baseUrl, logo: `${baseUrl}/LogoZALATECH.png`, email: "contact@zalatech.net", telephone: "+242064426075", address: { "@type": "PostalAddress", addressLocality: "Brazzaville", addressCountry: "CG" } };
 
 const initTheme = `
 (function() {
@@ -96,18 +99,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
       </head>
 
       <body className="font-body antialiased bg-page text-ink transition-colors duration-300 overflow-x-hidden">

@@ -16,47 +16,52 @@ const fr = {
     cta: "Démarrer un projet",
   },
   hero: {
-    badge: "Studio d'ingénierie · Brazzaville, Congo",
-    title: "Bâtir des systèmes intelligents. Protéger ce qui compte.",
-    subtitle: "Zala Tech conçoit des logiciels sûrs et évolutifs à l'intersection de la Data/IA, de la sécurité applicative et de la blockchain. Nous transformons des problèmes complexes en architectures robustes.",
-    cta: "Découvrir notre expertise",
-    tags: ["Python & Rust", "LLMs / RAG", "Cybersécurité", "Solidity", "Cloud"],
-    eyebrow: "Idées · Innovation · Impact",
-    titleLead: "Transformer vos idées en",
-    titleAccentA: "Excellence",
-    titleAccentB: "numérique",
-    ctaPrimary: "Explorer nos réalisations",
+    badge: "Partenaire technologique · Brazzaville, Congo",
+    title: "Des solutions numériques au service de votre croissance.",
+    subtitle: "ZALATECH accompagne entreprises et institutions de l’idée au déploiement : logiciels métier, intelligence artificielle, données, cybersécurité et infrastructures. Des solutions conçues pour vos priorités, vos équipes et votre réalité opérationnelle.",
+    cta: "Découvrir nos services",
+    tags: ["Logiciels métier", "Data & IA", "Cybersécurité", "Cloud", "Formation"],
+    eyebrow: "Data · IA · Logiciels · Cybersécurité · Cloud · Web3 · Formation",
+    titleLead: "Faites du numérique",
+    titleAccentA: "un moteur",
+    titleAccentB: "de croissance",
+    ctaPrimary: "Voir nos réalisations",
     ctaSecondary: "Notre méthode",
-    floatBadge: "Nous bâtissons des solutions à impact",
+    floatBadge: "De l’idée à la mise en production",
   },
   services: {
     eyebrow: "Nos services",
-    title: "Des solutions logicielles à forte valeur ajoutée",
-    subtitle: "Nous ne faisons pas de sites vitrines génériques. Nous concevons les systèmes qui propulsent et sécurisent votre entreprise.",
+    title: "Sept expertises. Des solutions pensées pour vos enjeux.",
+    subtitle: "De la donnée à la formation, nous concevons, sécurisons et déployons des outils adaptés aux réalités des entreprises et institutions africaines.",
     items: [
-      { title: "Ingénierie Backend", description: "Développement d'APIs performantes et de microservices avec Python (FastAPI) et Rust.", tag: "Scalabilité" },
-      { title: "Data & Intelligence Artificielle", description: "Intégration de LLMs, architectures RAG sur mesure et agents intelligents connectés à vos données.", tag: "Innovation" },
-      { title: "Cybersécurité Applicative", description: "Audit de sécurité, sécurisation d'API, chiffrement et mise en conformité de vos systèmes.", tag: "Fiabilité" },
-      { title: "Blockchain & Web3", description: "Développement de smart contracts sécurisés (Solidity) et d'applications décentralisées (DApps).", tag: "Décentralisation" },
-      { title: "Architecture Data & Cloud", description: "Conception de pipelines de données (ETL), bases de données vectorielles et déploiement cloud.", tag: "Performance" },
-      { title: "Conseil & Audit Technique", description: "Analyse de code, revue d'architecture logicielle et accompagnement technique de vos équipes.", tag: "Expertise" }
+      { title: "Données & Intelligence décisionnelle", description: "Collecte, centralisation et fiabilisation des données, tableaux de bord, reporting et analyses pour éclairer les décisions.", tag: "Décision" },
+      { title: "Intelligence artificielle", description: "Prévisions, détection d'anomalies, assistants documentaires et automatisation intelligente adaptés à vos métiers.", tag: "IA" },
+      { title: "Développement logiciel", description: "Applications web et mobiles, logiciels métier, plateformes numériques et évolution de vos outils existants.", tag: "Logiciel" },
+      { title: "Cybersécurité", description: "Audits, tests d'intrusion autorisés, sécurisation des API et intégration de la sécurité au développement.", tag: "Protection" },
+      { title: "Ingénierie des systèmes", description: "Architectures backend, API et systèmes transactionnels robustes, performants et évolutifs.", tag: "Architecture" },
+      { title: "Infrastructures & Cloud", description: "Déploiement, hébergement, CI/CD, supervision, sauvegardes et continuité des services numériques.", tag: "Cloud" },
+      { title: "Blockchain, Web3 & Cryptomonnaies", description: "Smart contracts conçus et audités, DApps, paiements crypto et accompagnement à l'achat et la vente de cryptomonnaies.", tag: "Web3" },
+      { title: "Formation", description: "Formations pratiques en data, IA, développement et cybersécurité pour les professionnels, étudiants et organisations.", tag: "Compétences" },
     ]
   },
   expertise: {
     eyebrow: "Notre périmètre technique",
     title: "Nos domaines d'expertise",
-    subtitle: "Chaque pilier correspond à une compétence pointue que nous déployons pour résoudre des problèmes complexes.",
+    subtitle: "Sept pôles complémentaires, de la donnée à la formation, pour concevoir, sécuriser et faire évoluer vos solutions numériques.",
     items: [
-      { number: "01", title: "Ingénierie Logicielle & Backend", subtitle: "Python · Rust · FastAPI", tagline: "Des systèmes rapides, typés et hautement disponibles", features: ["Conception d'APIs REST et GraphQL haute performance", "Développement de microservices asynchrones (Rust / Tokio)", "Bases de données relationnelles (PostgreSQL) et NoSQL", "Mise en place de tests automatisés et CI/CD"], impact: "Vos applications traitent des millions de requêtes sans ralentir." },
-      { number: "02", title: "Data & Intelligence Artificielle", subtitle: "LLMs · RAG · Machine Learning", tagline: "Faire parler vos données avec les modèles les plus avancés", features: ["Implémentation de RAG (Retrieval-Augmented Generation) pour assistants privés", "Fine-tuning de modèles de langage pour votre domaine métier", "Développement d'agents IA autonomes connectés à vos APIs", "Pipelines de Machine Learning (prédiction, détection de fraude)"], impact: "Un assistant intelligent ancré dans votre base de connaissances, disponible 24/7." },
-      { number: "03", title: "Sécurité Applicative", subtitle: "Secure by Design", tagline: "La sécurité dès la première ligne de code", features: ["Audit de sécurité (OWASP Top 10) et tests d'intrusion", "Mise en place d'authentification forte (OAuth2, JWT)", "Chiffrement des données sensibles (AES-GCM, X25519)", "Sécurisation des communications et des infrastructures"], impact: "Protégez la réputation de votre entreprise et les données de vos clients." },
-      { number: "04", title: "Blockchain & Web3", subtitle: "Solidity · Ethereum", tagline: "La confiance numérique par le code", features: ["Développement et audit de Smart Contracts (Solidity)", "Création de DApps (Applications Décentralisées)", "Intégration de systèmes de paiement crypto", "Architecture de protocoles de gouvernance (DAO)"], impact: "Des transactions inviolables et transparentes pour vos actifs numériques." },
-      { number: "05", title: "Data Engineering", subtitle: "Pipelines · ETL · Big Data", tagline: "Ingérer, nettoyer et valoriser des volumes massifs de données", features: ["Création de pipelines ETL automatisés", "Modélisation de bases de données orientées analytique", "Mise en place de tableaux de bord décisionnels", "Intégration d'outils de Business Intelligence"], impact: "Prenez des décisions stratégiques basées sur des données fiables et à jour." }
+      { number: "01", title: "Données & Intelligence décisionnelle", subtitle: "Data · BI · Tableaux de bord", tagline: "Transformer des données dispersées en décisions claires", features: ["Collecte, centralisation et intégration multi-sources", "Bases de données, nettoyage et pipelines automatisés", "Entrepôts de données et Business Intelligence", "Tableaux de bord, reporting et analyses prévisionnelles"], impact: "Des données fiables et accessibles pour mieux piloter vos activités." },
+      { number: "02", title: "Intelligence artificielle", subtitle: "Machine Learning · IA générative", tagline: "Automatiser les tâches et rendre l’information plus accessible", features: ["Prévision des ventes et analyse des comportements clients", "Détection d’anomalies, de fraudes et de risques", "Assistants conversationnels et recherche documentaire", "Traitement automatique de documents et intégration de modèles"], impact: "Des opérations plus efficaces et des équipes mieux outillées." },
+      { number: "03", title: "Développement logiciel & ingénierie des systèmes", subtitle: "Applications · Backend · API", tagline: "Des logiciels métier bâtis sur des fondations robustes", features: ["Applications web, mobiles et plateformes numériques", "Logiciels métier, gestion commerciale et outils administratifs", "Backend, API et systèmes transactionnels", "Architecture, performance, résilience et maintenance"], impact: "Des outils adaptés qui simplifient les processus et évoluent avec l’activité." },
+      { number: "04", title: "Cybersécurité", subtitle: "Audit · Protection · DevSecOps", tagline: "Réduire les risques et protéger vos actifs numériques", features: ["Évaluation de sécurité et identification des vulnérabilités", "Audits applicatifs et tests d’intrusion autorisés", "Protection des API, applications et authentifications", "Revue de code sécurisée et accompagnement DevSecOps"], impact: "Des données mieux protégées et une confiance renforcée dans vos systèmes." },
+      { number: "05", title: "Infrastructures & Cloud", subtitle: "Déploiement · CI/CD · Supervision", tagline: "Des environnements fiables, disponibles et maîtrisés", features: ["Configuration et administration de serveurs", "Déploiement et automatisation CI/CD", "Supervision des applications et infrastructures", "Sauvegardes, continuité et optimisation des coûts"], impact: "Des services numériques disponibles et prêts à évoluer." },
+      { number: "06", title: "Blockchain, Web3 & Cryptomonnaies", subtitle: "Smart contracts · DApps · Crypto", tagline: "Concevoir des usages blockchain avec sécurité et accompagnement", features: ["Développement et audit de smart contracts Solidity", "DApps avec interface web et connexion de portefeuilles", "Intégration de paiements crypto et suivi des transactions", "Achat et vente de cryptomonnaies avec accompagnement portefeuille"], impact: "Des projets Web3 mieux conçus, sécurisés et accessibles." },
+      { number: "07", title: "Formation", subtitle: "Ateliers · Parcours pratiques", tagline: "Développer des compétences directement mobilisables", features: ["Analyse de données et Business Intelligence", "Intelligence artificielle et IA générative", "Développement web et mobile", "Cybersécurité, cryptomonnaies et formations sur mesure"], impact: "Des équipes qui comprennent et s’approprient les outils numériques." }
     ]
   },
   process: {
     eyebrow: "Méthodologie",
-    title: "Notre pipeline de création",
+    title: "Un accompagnement clair, de l’idée à la mise en production",
+    subtitle: "Chaque projet avance par étapes : nous cadrons le besoin, construisons une solution adaptée, puis préparons son déploiement et son évolution avec vos équipes.",
     items: [
       { title: "Audit", description: "Analyse de vos besoins et de votre architecture." },
       { title: "Conception", description: "Architecture logicielle et choix de la stack." },
@@ -68,21 +73,22 @@ const fr = {
   },
   projects: {
     eyebrow: "Portfolio",
-    title: "Des architectures, pas seulement des promesses",
-    seeMore: "Voir les 20 projets",
+    title: "Des cas d’usage métier, de l’enjeu à la solution",
+    subtitle: "Découvrez comment la data, l’IA, le logiciel et la cybersécurité peuvent répondre à des besoins concrets d’entreprises et d’institutions.",
+    seeMore: "Voir tous les cas d’usage",
     seeLess: "Voir moins",
     all: "Tous",
     explore: "Explorer l'étude de cas",
-    modalIndex: "ÉTUDE DE CAS",
+    modalIndex: "CAS D’USAGE ILLUSTRATIF",
     close: "Fermer",
     stackTitle: "Stack Technique",
     items: [
-      { title: "Assistant RAG Privé", domain: "IA / DATA", desc: "Système de génération augmentée par récupération pour interroger une base de connaissances privée.", stack: ["Python", "LangChain", "Pinecone"] },
-      { title: "Protocole de Gouvernance DAO", domain: "BLOCKCHAIN", desc: "Smart contracts pour une organisation autonome décentralisée avec système de vote.", stack: ["Solidity", "Hardhat", "OpenZeppelin"] },
-      { title: "Audit d'API Bancaire", domain: "SÉCURITÉ", desc: "Analyse de vulnérabilités, sécurisation des endpoints et mise en place de rate limiting.", stack: ["FastAPI", "OWASP", "JWT"] },
-      { title: "Marketplace NFT", domain: "BLOCKCHAIN", desc: "Plateforme d'échange de NFT avec système d'enchères décentralisé.", stack: ["Next.js", "Ethers.js", "IPFS"] },
-      { title: "Moteur de Détection de Fraude", domain: "IA / DATA", desc: "Modèle ML entraîné sur des données transactionnelles pour identifier les anomalies.", stack: ["Scikit-learn", "Pandas", "Kafka"] },
-      { title: "Microservice de Paiement", domain: "BACKEND", desc: "Service ultra-rapide développé en Rust pour la gestion des transactions.", stack: ["Rust", "Tokio", "PostgreSQL"] },
+      { title: "Recherche documentaire interne", domain: "IA / DATA", desc: "Problème : les équipes perdent du temps à retrouver procédures et dossiers. Solution : un assistant qui recherche dans les documents autorisés et cite ses sources. Valeur : accès plus rapide à l’information, avec contrôle des accès.", stack: ["Python", "RAG", "Gestion des accès"] },
+      { title: "Suivi des ventes multi-sites", domain: "DATA", desc: "Problème : les chiffres arrivent de fichiers et outils différents. Solution : centraliser les données et fournir un tableau de bord par période, point de vente et produit. Valeur : repérer les écarts et piloter l’activité sur une base commune.", stack: ["SQL", "ETL", "Business Intelligence"] },
+      { title: "Sécurisation d’un portail client", domain: "SÉCURITÉ", desc: "Problème : comptes et données exposés à des accès non autorisés. Solution : évaluer les risques, renforcer l’authentification et corriger les vulnérabilités prioritaires. Valeur : réduire l’exposition et clarifier les actions de remédiation.", stack: ["Audit applicatif", "OWASP", "Contrôle d’accès"] },
+      { title: "Gestion des dossiers et demandes", domain: "BACKEND", desc: "Problème : demandes suivies par e-mail et feuilles séparées. Solution : une application avec dépôt de dossier, attribution, statuts et historique. Valeur : suivi plus transparent et moins de ressaisie.", stack: ["Application web", "API", "Base de données"] },
+      { title: "Prévision des besoins en stock", domain: "IA / DATA", desc: "Problème : ruptures et surstocks difficiles à anticiper. Solution : analyser l’historique des ventes et la saisonnalité pour produire des estimations vérifiables. Valeur : aider les équipes à mieux préparer leurs approvisionnements.", stack: ["Analyse de données", "Machine Learning", "Tableau de bord"] },
+      { title: "Paiement numérique intégré", domain: "BACKEND", desc: "Problème : rapprochement manuel des paiements et commandes. Solution : intégrer un prestataire de paiement compatible, tracer les statuts et gérer les notifications. Valeur : suivi opérationnel plus clair, selon le cadre réglementaire et les partenaires disponibles.", stack: ["API", "Système transactionnel", "Journalisation"] },
       { title: "Scanner de Vulnérabilités Web", domain: "SÉCURITÉ", desc: "Outil autonome d'audit de sécurité détectant les failles OWASP Top 10.", stack: ["Python", "Nmap", "Docker"] },
       { title: "Pipeline ETL Multi-Sources", domain: "DATA", desc: "Collecte et nettoyage automatisés de données massives (réseaux sociaux, CRM).", stack: ["Airflow", "Spark", "AWS"] },
       { title: "Passerelle de Paiement Crypto", domain: "BLOCKCHAIN", desc: "Intégration de paiements en cryptomonnaies pour des sites e-commerce.", stack: ["Web3.js", "Node.js", "Solidity"] },
@@ -101,13 +107,14 @@ const fr = {
   },
   whyUs: {
     eyebrow: "Pourquoi Zala Tech",
-    title: "L'expertise au service de votre ambition",
+    title: "Une équipe engagée sur l’ensemble du projet",
+    subtitle: "Nous relions vos objectifs métier aux choix techniques, de la première analyse jusqu’à la mise en service et aux évolutions.",
     items: [
-      { title: "Code de qualité", description: "Des bases de code propres, typées et documentées." },
-      { title: "Sécurité native", description: "La sécurité est intégrée dès la conception de l'architecture." },
-      { title: "IA & Data", description: "Nous exploitons la puissance des LLMs et de la data science." },
-      { title: "Performance", description: "Des applications optimisées (Rust, Go, FastAPI) pour une latence minimale." },
-      { title: "Partenaire unique", description: "De la conception à la mise en production, nous gérons tout." }
+      { title: "Partir du besoin réel", description: "Nous clarifions vos objectifs, vos utilisateurs et vos contraintes avant de définir la solution." },
+      { title: "Choisir une architecture adaptée", description: "Les technologies et le niveau de complexité sont proportionnés à votre contexte." },
+      { title: "Intégrer la sécurité", description: "Les accès, les données et les risques sont considérés dès la conception." },
+      { title: "Construire pour durer", description: "Nous privilégions des solutions compréhensibles, maintenables et prêtes à évoluer." },
+      { title: "Accompagner la mise en service", description: "Déploiement, transfert de connaissances et évolutions s’inscrivent dans le projet." }
     ]
   },
   team: {
@@ -160,36 +167,38 @@ const fr = {
   },
   features: {
     items: [
-      { title: "Solutions évolutives", description: "Conçues pour grandir avec votre activité, sans effort." },
-      { title: "Haute performance", description: "Optimisées pour la vitesse, la sécurité et la fiabilité." },
-      { title: "Centré utilisateur", description: "Des expériences fluides et agréables à utiliser." },
-      { title: "Support de bout en bout", description: "De l'idée au déploiement, et au-delà." }
+      { title: "Comprendre vos enjeux", description: "Nous partons de vos objectifs, de vos processus et des contraintes de vos équipes." },
+      { title: "Concevoir la bonne solution", description: "Nous choisissons l’approche et les technologies adaptées à votre besoin." },
+      { title: "Sécuriser dès la conception", description: "La protection des applications, des accès et des données guide nos choix." },
+      { title: "Vous accompagner jusqu’au déploiement", description: "De la conception à la mise en production, puis dans l’évolution de la solution." }
     ]
   },
   stats: {
     items: [
-      { value: 20, suffix: "+", label: "Projets réalisés" },
-      { value: 5, suffix: "", label: "Domaines d'expertise" },
-      { value: 6, suffix: "", label: "Services clés" },
-      { value: 100, suffix: " %", label: "Sécurité dès la conception" }
+      { value: 7, suffix: "", label: "Pôles d’activité" },
+      { value: 1, suffix: "", label: "Parcours de l’analyse au déploiement" },
+      { value: 4, suffix: "", label: "Engagements de conception" },
+      { value: 3, suffix: "", label: "Publics accompagnés" }
     ]
   },
   techStack: {
     eyebrow: "Technologies",
-    title: "Une stack éprouvée, pensée pour la performance",
-    subtitle: "Des outils modernes, choisis pour leur fiabilité, leur vitesse et leur sécurité."
+    title: "Les technologies au service de vos projets",
+    subtitle: "Nous sélectionnons chaque outil selon son rôle : construire vos applications, structurer vos données, sécuriser vos systèmes et assurer leur mise en production."
   },
   faq: {
     eyebrow: "FAQ",
     title: "Questions fréquentes",
-    subtitle: "Les réponses aux questions que l'on nous pose le plus souvent avant de démarrer un projet.",
+    subtitle: "Les informations utiles pour cadrer votre demande, comprendre notre accompagnement et préparer la suite.",
+    cta: "Parler de votre besoin",
     items: [
-      { q: "Quels types de projets réalisez-vous ?", a: "Nous concevons des APIs et microservices, des solutions d'IA (LLMs, RAG), des audits de sécurité, des smart contracts et des pipelines de données, du prototype à la mise en production." },
-      { q: "Comment démarre une collaboration ?", a: "Tout commence par un échange (WhatsApp, e-mail ou appel) pour comprendre votre besoin. Nous réalisons ensuite un audit, puis nous vous proposons une architecture et un plan d'action clairs." },
+      { q: "Quels besoins pouvez-vous prendre en charge ?", a: "Nos sept pôles couvrent la donnée et la BI, l’IA, le développement logiciel et l’ingénierie des systèmes, la cybersécurité, le Cloud, la blockchain et la formation. Nous définissons le périmètre avec vous selon votre besoin." },
+      { q: "Comment démarrer un projet avec ZALATECH ?", a: "Présentez-nous votre objectif, vos contraintes et les personnes concernées. Nous échangeons avec vous pour préciser le besoin, puis convenons du périmètre, des étapes et d’une proposition adaptée." },
       { q: "Comment sont établis les tarifs ?", a: "Chaque projet est unique : nous établissons un devis sur mesure selon le périmètre, la complexité et les délais, après analyse de votre besoin." },
-      { q: "La sécurité est-elle prise en compte dès le départ ?", a: "Oui. Nous appliquons une approche « secure by design » : authentification forte, chiffrement des données sensibles et revue de sécurité à chaque étape." },
-      { q: "Proposez-vous un suivi après la livraison ?", a: "Oui. Monitoring, maintenance et évolutions font partie de notre pipeline pour que votre solution reste performante dans le temps." },
-      { q: "Pouvez-vous travailler à distance ?", a: "Oui. Nous collaborons à distance avec des points d'avancement réguliers et des outils de suivi partagés." }
+      { q: "Comment sont établis le budget et le calendrier ?", a: "Ils dépendent du périmètre, des intégrations, des exigences de sécurité et des échéances. Après clarification du besoin, nous vous soumettons une proposition détaillée ; aucun délai ni tarif standard ne s’applique à tous les projets." },
+      { q: "Comment la sécurité est-elle intégrée ?", a: "Nous l’abordons selon le contexte du projet : données concernées, profils d’accès, architecture et risques. Les mesures et vérifications sont définies avec le périmètre, et les tests d’intrusion sont réalisés avec autorisation." },
+      { q: "Que comprend l’accompagnement après livraison ?", a: "Le suivi peut inclure déploiement, transfert de connaissances, maintenance, supervision ou évolutions. Nous précisons les modalités dans la proposition selon vos besoins." },
+      { q: "Proposez-vous des formations pour les équipes ?", a: "Oui. Nous proposons des formations pratiques en data et BI, IA, développement, cybersécurité et initiation aux cryptomonnaies, ainsi que des formats sur mesure en entreprise." }
     ]
   },
   ctaBanner: {
@@ -203,6 +212,9 @@ const fr = {
   },
   contact: {
     eyebrow: "Contact",
+    formEyebrow: "Par e-mail",
+    formTitle: "Présentez votre besoin",
+    formSubtitle: "Quelques éléments suffisent pour préparer notre premier échange.",
     title: "Discutons de votre architecture",
     subtitle: "Vous avez un problème technique complexe à résoudre ou un projet d'envergure ? Écrivez-nous ou contactez-nous directement sur WhatsApp.",
     nameLabel: "NOM COMPLET",
@@ -222,7 +234,7 @@ const fr = {
     email: "E-MAIL"
   },
   footer: {
-    desc: "Zala Tech est un studio d'ingénierie logicielle basé à Brazzaville. Nous concevons des systèmes intelligents, sécurisés et évolutifs.",
+    desc: "Basée à Brazzaville, ZALATECH conçoit et sécurise des solutions numériques pour les entreprises et les institutions : data, IA, logiciels, cybersécurité, Cloud, blockchain et formation.",
     navTitle: "Navigation",
     contactTitle: "Contact",
     rights: "Tous droits réservés.",
@@ -243,47 +255,51 @@ const en: typeof fr = {
     cta: "Start a project",
   },
   hero: {
-    badge: "Engineering Studio · Brazzaville, Congo",
-    title: "Building intelligent systems. Securing what matters.",
-    subtitle: "Zala Tech engineers secure and scalable software at the intersection of Data/AI, application security, and blockchain. We turn complex problems into robust architectures.",
-    cta: "Discover our expertise",
-    tags: ["Python & Rust", "LLMs / RAG", "Cybersecurity", "Solidity", "Cloud"],
-    eyebrow: "Ideas · Innovation · Impact",
-    titleLead: "Transforming ideas into",
-    titleAccentA: "Digital",
-    titleAccentB: "Excellence",
-    ctaPrimary: "Explore our work",
+    badge: "Technology partner · Brazzaville, Congo",
+    title: "Digital solutions built to move your business forward.",
+    subtitle: "ZALATECH supports businesses and institutions from idea to deployment: business software, artificial intelligence, data, cybersecurity, and infrastructure. Solutions shaped around your priorities, teams, and operating context.",
+    cta: "Explore our services",
+    tags: ["Business software", "Data & AI", "Cybersecurity", "Cloud", "Training"],
+    eyebrow: "Data · AI · Software · Cybersecurity · Cloud · Web3 · Training",
+    titleLead: "Make digital work",
+    titleAccentA: "harder",
+    titleAccentB: "for growth",
+    ctaPrimary: "View our work",
     ctaSecondary: "Our method",
-    floatBadge: "We build impactful solutions",
+    floatBadge: "From first idea to production",
   },
   services: {
     eyebrow: "Our services",
-    title: "High-value software solutions",
-    subtitle: "We don't build generic websites. We design the systems that power and secure your business.",
+    title: "Seven capabilities. Solutions built around your priorities.",
+    subtitle: "From data to training, we design, secure, and deploy tools suited to the realities of African businesses and institutions.",
     items: [
-      { title: "Backend Engineering", description: "Development of high-performance APIs and microservices with Python (FastAPI) and Rust.", tag: "Scalability" },
-      { title: "Data & AI", description: "Integration of LLMs, custom RAG architectures, and intelligent agents connected to your data.", tag: "Innovation" },
-      { title: "Application Security", description: "Security audits, API protection, encryption, and compliance for your systems.", tag: "Reliability" },
-      { title: "Blockchain & Web3", description: "Development of secure smart contracts (Solidity) and decentralized applications (DApps).", tag: "Decentralization" },
-      { title: "Data & Cloud Architecture", description: "Design of data pipelines (ETL), vector databases, and cloud deployment.", tag: "Performance" },
-      { title: "Tech Consulting & Audit", description: "Code analysis, software architecture review, and technical support for your teams.", tag: "Expertise" }
+      { title: "Data & Decision Intelligence", description: "Collect, organize, and analyze data with dashboards and reporting that support better decisions.", tag: "Data" },
+      { title: "Artificial Intelligence", description: "Forecasting, anomaly detection, document assistants, and intelligent automation for your teams.", tag: "AI" },
+      { title: "Software Development & Systems Engineering", description: "Web and mobile applications, business software, APIs, and reliable digital platforms.", tag: "Software" },
+      { title: "Cybersecurity", description: "Application audits, authorized penetration testing, API protection, and secure development support.", tag: "Security" },
+      { title: "Infrastructure & Cloud", description: "Deployment, hosting, CI/CD, monitoring, backups, and service continuity.", tag: "Cloud" },
+      { title: "Blockchain, Web3 & Cryptocurrency", description: "Smart contracts, DApps, crypto payment integration, and supported cryptocurrency buying and selling.", tag: "Web3" },
+      { title: "Training", description: "Practical training in data, AI, development, cybersecurity, and cryptocurrency for teams and learners.", tag: "Skills" }
     ]
   },
   expertise: {
     eyebrow: "Our technical scope",
     title: "Our areas of expertise",
-    subtitle: "Each pillar represents a sharp skill we deploy to solve complex problems.",
+    subtitle: "Seven connected areas, from data to training, to design, secure, and evolve your digital solutions.",
     items: [
-      { number: "01", title: "Software Engineering & Backend", subtitle: "Python · Rust · FastAPI", tagline: "Fast, typed, and highly available systems", features: ["High-performance REST and GraphQL API design", "Asynchronous microservices development (Rust / Tokio)", "Relational (PostgreSQL) and NoSQL databases", "Automated testing and CI/CD setup"], impact: "Your applications handle millions of requests without slowing down." },
-      { number: "02", title: "Data & Artificial Intelligence", subtitle: "LLMs · RAG · Machine Learning", tagline: "Make your data speak with the most advanced models", features: ["Implementation of RAG (Retrieval-Augmented Generation) for private assistants", "Fine-tuning of language models for your business domain", "Development of autonomous AI agents connected to your APIs", "Machine Learning pipelines (prediction, fraud detection)"], impact: "An intelligent assistant anchored in your knowledge base, available 24/7." },
-      { number: "03", title: "Application Security", subtitle: "Secure by Design", tagline: "Security from the first line of code", features: ["Security audits (OWASP Top 10) and penetration testing", "Implementation of strong authentication (OAuth2, JWT)", "Encryption of sensitive data (AES-GCM, X25519)", "Securing communications and infrastructure"], impact: "Protect your company's reputation and your customers' data." },
-      { number: "04", title: "Blockchain & Web3", subtitle: "Solidity · Ethereum", tagline: "Digital trust through code", features: ["Smart Contract development and auditing (Solidity)", "Creation of DApps (Decentralized Applications)", "Integration of crypto payment systems", "Governance protocol architecture (DAO)"], impact: "Tamper-proof and transparent transactions for your digital assets." },
-      { number: "05", title: "Data Engineering", subtitle: "Pipelines · ETL · Big Data", tagline: "Ingest, clean, and leverage massive data volumes", features: ["Creation of automated ETL pipelines", "Modeling of analytical databases", "Deployment of decision-making dashboards", "Integration of Business Intelligence tools"], impact: "Make strategic decisions based on reliable and up-to-date data." }
+      { number: "01", title: "Data & Decision Intelligence", subtitle: "Data · BI · Dashboards", tagline: "Turn scattered data into clear decisions", features: ["Multi-source data collection, centralization, and integration", "Databases, data cleaning, and automated pipelines", "Data warehouses and Business Intelligence", "Dashboards, reporting, and forecasting"], impact: "Reliable, accessible data to help manage your business." },
+      { number: "02", title: "Artificial Intelligence", subtitle: "Machine Learning · Generative AI", tagline: "Automate tasks and make information easier to access", features: ["Sales forecasting and customer behavior analysis", "Anomaly, fraud, and risk detection", "Conversational assistants and document search", "Automated document processing and model integration"], impact: "More efficient operations and better equipped teams." },
+      { number: "03", title: "Software Development & Systems Engineering", subtitle: "Applications · Backend · APIs", tagline: "Business software built on robust foundations", features: ["Web and mobile apps and digital platforms", "Business software, sales management, and administrative tools", "Backend, APIs, and transactional systems", "Architecture, performance, resilience, and maintenance"], impact: "Tools that simplify processes and grow with your organization." },
+      { number: "04", title: "Cybersecurity", subtitle: "Audit · Protection · DevSecOps", tagline: "Reduce risks and protect your digital assets", features: ["Security assessments and vulnerability identification", "Application audits and authorized penetration testing", "API, application, and authentication protection", "Secure code review and DevSecOps support"], impact: "Better protected data and stronger trust in your systems." },
+      { number: "05", title: "Infrastructure & Cloud", subtitle: "Deployment · CI/CD · Monitoring", tagline: "Reliable, available, and controlled environments", features: ["Server configuration and administration", "Deployment and CI/CD automation", "Application and infrastructure monitoring", "Backups, continuity, and cost optimization"], impact: "Digital services that stay available and are ready to scale." },
+      { number: "06", title: "Blockchain, Web3 & Cryptocurrency", subtitle: "Smart contracts · DApps · Crypto", tagline: "Build blockchain use cases with security and support", features: ["Solidity smart contract development and audits", "DApps with web interfaces and wallet connections", "Crypto payment integration and transaction tracking", "Cryptocurrency buying and selling with wallet support"], impact: "Web3 projects that are better designed, secure, and accessible." },
+      { number: "07", title: "Training", subtitle: "Workshops · Practical learning", tagline: "Build skills teams can apply right away", features: ["Data analysis and Business Intelligence", "Artificial intelligence and generative AI", "Web and mobile development", "Cybersecurity, cryptocurrency, and tailored training"], impact: "Teams that understand and adopt digital tools." }
     ]
   },
   process: {
     eyebrow: "Methodology",
-    title: "Our creation pipeline",
+    title: "A clear path from first idea to production",
+    subtitle: "Every project moves through clear stages: we define the need, build the right solution, and prepare its deployment and continued evolution with your team.",
     items: [
       { title: "Audit", description: "Analysis of your needs and architecture." },
       { title: "Design", description: "Software architecture and stack selection." },
@@ -295,21 +311,22 @@ const en: typeof fr = {
   },
   projects: {
     eyebrow: "Portfolio",
-    title: "Architectures, not just promises",
-    seeMore: "See all 20 projects",
+    title: "Business use cases, from challenge to solution",
+    subtitle: "See how data, AI, software, and cybersecurity can address practical needs across businesses and institutions.",
+    seeMore: "View all use cases",
     seeLess: "See less",
     all: "All",
     explore: "Explore case study",
-    modalIndex: "CASE STUDY",
+    modalIndex: "ILLUSTRATIVE USE CASE",
     close: "Close",
     stackTitle: "Tech Stack",
     items: [
-      { title: "Private RAG Assistant", domain: "AI / DATA", desc: "Retrieval-augmented generation system to query a private knowledge base.", stack: ["Python", "LangChain", "Pinecone"] },
-      { title: "DAO Governance Protocol", domain: "BLOCKCHAIN", desc: "Smart contracts for a decentralized autonomous organization with voting system.", stack: ["Solidity", "Hardhat", "OpenZeppelin"] },
-      { title: "Banking API Audit", domain: "SECURITY", desc: "Vulnerability analysis, endpoint securing, and rate limiting implementation.", stack: ["FastAPI", "OWASP", "JWT"] },
-      { title: "NFT Marketplace", domain: "BLOCKCHAIN", desc: "NFT trading platform with decentralized auction system.", stack: ["Next.js", "Ethers.js", "IPFS"] },
-      { title: "Fraud Detection Engine", domain: "AI / DATA", desc: "ML model trained on transactional data to identify anomalies.", stack: ["Scikit-learn", "Pandas", "Kafka"] },
-      { title: "Payment Microservice", domain: "BACKEND", desc: "Ultra-fast service developed in Rust for transaction management.", stack: ["Rust", "Tokio", "PostgreSQL"] },
+      { title: "Internal document search", domain: "AI / DATA", desc: "Challenge: teams lose time searching procedures and records. Solution: an assistant that searches approved documents and cites its sources. Value: faster access to information with access controls.", stack: ["Python", "RAG", "Access control"] },
+      { title: "Multi-site sales tracking", domain: "DATA", desc: "Challenge: figures come from separate files and tools. Solution: centralize data in a dashboard by period, location, and product. Value: identify gaps and manage from a shared view.", stack: ["SQL", "ETL", "Business Intelligence"] },
+      { title: "Customer portal security", domain: "SECURITY", desc: "Challenge: accounts and data may be exposed to unauthorized access. Solution: assess risks, strengthen authentication, and fix priority vulnerabilities. Value: reduce exposure and clarify remediation steps.", stack: ["Application audit", "OWASP", "Access control"] },
+      { title: "Request and case management", domain: "BACKEND", desc: "Challenge: requests are tracked through email and separate spreadsheets. Solution: an app for submissions, assignment, status, and history. Value: clearer tracking and less duplicate entry.", stack: ["Web application", "API", "Database"] },
+      { title: "Stock demand forecasting", domain: "AI / DATA", desc: "Challenge: shortages and excess stock are difficult to anticipate. Solution: analyze sales history and seasonality to produce reviewable estimates. Value: help teams plan procurement better.", stack: ["Data analysis", "Machine Learning", "Dashboard"] },
+      { title: "Integrated digital payments", domain: "BACKEND", desc: "Challenge: payments and orders are reconciled manually. Solution: connect a compatible provider, track statuses, and manage notifications. Value: clearer operations, subject to regulatory requirements and available partners.", stack: ["API", "Transactional system", "Logging"] },
       { title: "Web Vulnerability Scanner", domain: "SECURITY", desc: "Autonomous security audit tool detecting OWASP Top 10 flaws.", stack: ["Python", "Nmap", "Docker"] },
       { title: "Multi-Source ETL Pipeline", domain: "DATA", desc: "Automated collection and cleaning of massive data (social media, CRM).", stack: ["Airflow", "Spark", "AWS"] },
       { title: "Crypto Payment Gateway", domain: "BLOCKCHAIN", desc: "Integration of cryptocurrency payments for e-commerce sites.", stack: ["Web3.js", "Node.js", "Solidity"] },
@@ -328,13 +345,14 @@ const en: typeof fr = {
   },
   whyUs: {
     eyebrow: "Why Zala Tech",
-    title: "Expertise at the service of your ambition",
+    title: "A team committed throughout your project",
+    subtitle: "We connect your business goals with technical decisions, from initial analysis through launch and future improvements.",
     items: [
-      { title: "Code quality", description: "Clean, typed, and documented codebases." },
-      { title: "Native security", description: "Security is built in from the architecture design." },
-      { title: "AI & Data", description: "We leverage the power of LLMs and data science." },
-      { title: "Performance", description: "Optimized applications (Rust, Go, FastAPI) for minimal latency." },
-      { title: "Single partner", description: "From design to production, we handle everything." }
+      { title: "Start with the real need", description: "We clarify your goals, users, and constraints before shaping the solution." },
+      { title: "Fit the architecture", description: "Technology choices and complexity are matched to your context." },
+      { title: "Build in security", description: "Access, data, and risk are considered from the design stage." },
+      { title: "Build for the long term", description: "We favor solutions that are understandable, maintainable, and ready to evolve." },
+      { title: "Support the launch", description: "Deployment, knowledge transfer, and future improvements are part of the work." }
     ]
   },
   team: {
@@ -387,36 +405,38 @@ const en: typeof fr = {
   },
   features: {
     items: [
-      { title: "Scalable solutions", description: "Built to grow with your business, effortlessly." },
-      { title: "High performance", description: "Optimized for speed, security and reliability." },
-      { title: "User-centric", description: "Designed for seamless and delightful experiences." },
-      { title: "End-to-end support", description: "From idea to deployment and beyond." }
+      { title: "Understand your needs", description: "We start with your goals, processes, and the constraints your teams face." },
+      { title: "Design the right solution", description: "We choose an approach and technologies suited to your needs." },
+      { title: "Build in security", description: "Application, access, and data protection guide our design choices." },
+      { title: "Support through deployment", description: "From design to production, and through the solution’s evolution." }
     ]
   },
   stats: {
     items: [
-      { value: 20, suffix: "+", label: "Projects delivered" },
-      { value: 5, suffix: "", label: "Areas of expertise" },
-      { value: 6, suffix: "", label: "Core services" },
-      { value: 100, suffix: " %", label: "Security by design" }
+      { value: 7, suffix: "", label: "Business areas" },
+      { value: 1, suffix: "", label: "From analysis to deployment" },
+      { value: 4, suffix: "", label: "Design commitments" },
+      { value: 3, suffix: "", label: "Audiences supported" }
     ]
   },
   techStack: {
     eyebrow: "Technologies",
-    title: "A proven stack built for performance",
-    subtitle: "Modern tools, chosen for reliability, speed and security."
+    title: "The technologies behind your solutions",
+    subtitle: "We select each tool for its role: building applications, organizing data, securing systems, and bringing them into production."
   },
   faq: {
     eyebrow: "FAQ",
     title: "Frequently asked questions",
-    subtitle: "Answers to the questions we hear most often before a project starts.",
+    subtitle: "Useful information to scope your request, understand our support, and plan next steps.",
+    cta: "Discuss your needs",
     items: [
-      { q: "What kinds of projects do you build?", a: "We design APIs and microservices, AI solutions (LLMs, RAG), security audits, smart contracts and data pipelines, from prototype to production." },
-      { q: "How does a collaboration start?", a: "It starts with a conversation (WhatsApp, email or call) to understand your needs. We then run an audit and propose a clear architecture and action plan." },
+      { q: "What needs can you support?", a: "Our seven areas cover data and BI, AI, software and systems engineering, cybersecurity, Cloud, blockchain, and training. We define the scope together based on your needs." },
+      { q: "How do we start a project with ZALATECH?", a: "Tell us your goal, constraints, and stakeholders. We discuss the need, then agree on scope, steps, and a tailored proposal." },
       { q: "How is pricing determined?", a: "Every project is unique: we provide a tailored quote based on scope, complexity and timeline, after analysing your needs." },
-      { q: "Is security considered from the start?", a: "Yes. We follow a secure-by-design approach: strong authentication, encryption of sensitive data and a security review at every stage." },
-      { q: "Do you offer support after delivery?", a: "Yes. Monitoring, maintenance and iterations are part of our pipeline so your solution stays performant over time." },
-      { q: "Can you work remotely?", a: "Yes. We collaborate remotely with regular progress updates and shared tracking tools." }
+      { q: "How are budget and timelines determined?", a: "They depend on scope, integrations, security requirements, and deadlines. After clarifying the need, we provide a detailed proposal; no single price or timeline fits every project." },
+      { q: "How is security addressed?", a: "We assess the project context, including data, access profiles, architecture, and risks. Measures and checks are scoped with the project; penetration tests require authorization." },
+      { q: "What support is available after delivery?", a: "Support may include deployment, knowledge transfer, maintenance, monitoring, or improvements. We define the arrangements in the proposal to match your needs." },
+      { q: "Do you train teams?", a: "Yes. We offer practical training in data and BI, AI, development, cybersecurity, and cryptocurrency basics, including tailored company formats." }
     ]
   },
   ctaBanner: {
@@ -430,6 +450,9 @@ const en: typeof fr = {
   },
   contact: {
     eyebrow: "Contact",
+    formEyebrow: "By email",
+    formTitle: "Tell us what you need",
+    formSubtitle: "A few details will help us prepare for our first conversation.",
     title: "Let's discuss your architecture",
     subtitle: "Do you have a complex technical problem to solve or a large-scale project? Write to us or contact us directly on WhatsApp.",
     nameLabel: "FULL NAME",
@@ -449,7 +472,7 @@ const en: typeof fr = {
     email: "EMAIL"
   },
   footer: {
-    desc: "Zala Tech is a software engineering studio based in Brazzaville. We design intelligent, secure, and scalable systems.",
+    desc: "Based in Brazzaville, ZALATECH designs and secures digital solutions for businesses and institutions across data, AI, software, cybersecurity, Cloud, blockchain, and training.",
     navTitle: "Navigation",
     contactTitle: "Contact",
     rights: "All rights reserved.",

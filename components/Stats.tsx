@@ -47,7 +47,7 @@ export default function Stats() {
   return (
     <section aria-label="Chiffres clés" className="bg-page py-6">
       <div className="section-container">
-        <dl className="relative grid grid-cols-2 gap-y-8 overflow-hidden rounded-3xl bg-[#0B1033] px-6 py-10 text-white sm:px-10 lg:grid-cols-4">
+        <dl className="relative grid grid-cols-2 gap-y-8 overflow-hidden rounded-3xl bg-[var(--navy)] px-6 py-10 text-white sm:px-10 lg:grid-cols-4">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#5B3FE4]/40 blur-[90px]"

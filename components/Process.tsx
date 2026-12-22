@@ -14,9 +14,12 @@ export default function Process() {
   return (
     <section id="methode" className="section-padding bg-soft">
       <div className="section-container">
-        <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} />
+        <div className="grid gap-6 border-b border-line pb-8 md:grid-cols-[0.95fr_1.05fr] md:items-end md:gap-12">
+          <div><span className="section-eyebrow">{t.process.eyebrow}</span><h2 className="mt-4 max-w-2xl font-heading text-3xl font-bold leading-[1.08] tracking-tight text-ink sm:text-4xl lg:text-5xl">{t.process.title}</h2></div>
+          <p className="max-w-2xl text-base leading-7 text-muted-ink md:pb-1 md:text-lg">{t.process.subtitle}</p>
+        </div>
 
-        <div className="relative mt-16">
+        <div className="relative mt-12">
           <div
             aria-hidden="true"
             className="absolute left-[8%] right-[8%] top-8 hidden h-0.5 bg-gradient-to-r from-[var(--brand)] via-[var(--brand-2)] to-[var(--brand-3)] opacity-40 lg:block"

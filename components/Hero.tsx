@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 import HeroIllustration from "@/components/HeroIllustration";
 import { usePrefs } from "@/components/Preferences";
@@ -22,28 +22,28 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-page pb-20 pt-28 sm:pt-32 lg:pb-28"
+      className="relative overflow-hidden bg-page pb-20 pt-32 sm:pt-36 lg:pb-32"
     >
       {/* Ambiance : halos doux + trame de points (comme sur la maquette) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-10 h-[420px] w-[420px] rounded-full bg-[var(--brand)]/10 blur-[110px]" />
-        <div className="absolute right-[-12%] top-[8%] h-[520px] w-[520px] rounded-full bg-[var(--brand-2)]/10 blur-[120px]" />
-        <div className="absolute right-8 top-28 hidden h-24 w-24 opacity-30 [background-image:radial-gradient(var(--brand)_1.3px,transparent_1.3px)] [background-size:12px_12px] md:block" />
+        <div className="absolute -left-48 top-0 h-[560px] w-[560px] rounded-full bg-[var(--brand)]/[0.07] blur-[130px]" />
+        <div className="absolute -right-40 top-8 h-[600px] w-[600px] rounded-full bg-[var(--brand-2)]/[0.08] blur-[140px]" />
+        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[var(--line)] to-transparent" />
       </div>
 
-      <div className="section-container relative z-10 grid items-center gap-12 lg:grid-cols-[1.02fr_1fr] lg:gap-6">
+      <div className="section-container relative z-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         {/* Texte */}
         <motion.div variants={container} initial="hidden" animate="show">
           <motion.p
             variants={item}
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brand)]"
+            className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/80 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand)] shadow-sm"
           >
             {t.hero.eyebrow}
           </motion.p>
 
           <motion.h1
             variants={item}
-            className="mt-5 font-heading text-[2.6rem] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-6xl xl:text-[4.4rem]"
+            className="mt-6 max-w-[13ch] font-heading text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl xl:text-[4.25rem]"
           >
             <span className="block">{t.hero.titleLead}</span>
             <span className="block text-[var(--brand)]">{t.hero.titleAccentA}</span>
@@ -75,25 +75,23 @@ export default function Hero() {
 
           <motion.p
             variants={item}
-            className="mt-6 max-w-lg text-base leading-8 text-muted-ink sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-7 text-muted-ink sm:text-lg sm:leading-8"
           >
             {t.hero.subtitle}
           </motion.p>
 
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-5">
-            <a href="#realisations" className="btn btn-navy">
-              {t.hero.ctaPrimary}
+          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#services" className="btn btn-brand min-h-12 px-6">
+              {t.services.eyebrow}
               <ArrowRight size={17} />
             </a>
 
             <a
-              href="#methode"
-              className="group inline-flex items-center gap-3 text-sm font-semibold text-ink"
+              href="#realisations"
+              className="btn btn-ghost min-h-12 border border-line bg-surface hover:border-brand/30"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[var(--brand)] text-[var(--brand)] transition-colors group-hover:bg-[var(--brand)] group-hover:text-white">
-                <Play size={15} fill="currentColor" />
-              </span>
-              {t.hero.ctaSecondary}
+              {t.hero.ctaPrimary}
+              <ArrowRight size={17} />
             </a>
           </motion.div>
 
@@ -114,11 +112,11 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-[560px]"
+          className="relative mx-auto w-full max-w-[600px] lg:translate-x-3"
         >
           <HeroIllustration />
 
-          <div className="float-c absolute right-0 top-0 flex h-28 w-28 items-center justify-center rounded-full border-2 border-[var(--brand)]/50 bg-surface p-4 text-center shadow-[var(--shadow-md)] sm:h-32 sm:w-32">
+          <div className="float-c absolute right-0 top-1 flex h-24 w-24 items-center justify-center rounded-3xl border border-line bg-surface/95 p-3 text-center shadow-[var(--shadow-md)] sm:right-1 sm:h-28 sm:w-28">
             <div>
               <Sparkles size={14} className="mx-auto mb-1 text-[var(--brand)]" />
               <p className="text-[11px] font-bold leading-tight text-ink sm:text-xs">
