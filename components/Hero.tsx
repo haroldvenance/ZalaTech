@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden bg-page pb-20 pt-32 sm:pt-36 lg:pb-32"
+      className="relative isolate overflow-hidden bg-page pb-20 pt-32 sm:pt-36 lg:pb-32"
     >
       {/* Ambiance : halos doux + trame de points (comme sur la maquette) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
