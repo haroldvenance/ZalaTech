@@ -24,8 +24,8 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function PolePage({params}:{params:Promise<{slug:string}>}) {
  const {slug}=await params; const pole=poles.find(item=>item.slug===slug); if(!pole) notFound();
- return <><Navbar/><main className="section-padding bg-page pt-52 sm:pt-36"><div className="section-container">
-  <Link href="/#services" className="relative z-[51] inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-brand shadow-sm"><ArrowLeft size={16}/> Tous les pôles</Link>
+ return <><Navbar/><main className="bg-page pb-16 pt-28 sm:pt-36 md:pb-24"><div className="section-container">
+  <Link href="/#services" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-brand shadow-sm"><ArrowLeft size={16}/> Tous les pôles</Link>
   <section className="mt-8 grid overflow-hidden rounded-3xl border border-line bg-surface shadow-[var(--shadow-md)] lg:grid-cols-2">
    <div className="relative min-h-72 lg:min-h-[470px]"><Image src={pole.image} alt={`Illustration — ${pole.title}`} fill priority className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw"/></div>
    <div className="flex flex-col justify-center p-7 sm:p-12"><span className="section-eyebrow">Pôle ZALATECH</span><h1 className="mt-4 font-heading text-3xl font-bold text-ink sm:text-4xl">{pole.title}</h1><p className="mt-5 leading-8 text-muted-ink">{pole.intro}</p><Link href="/#contact" className="btn btn-brand mt-8 w-fit">Parlons de votre projet <ArrowRight size={16}/></Link></div>

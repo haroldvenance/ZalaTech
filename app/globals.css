@@ -53,6 +53,8 @@
 ======================================== */
 
 html {
+  background-color: var(--bg);
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
@@ -87,6 +89,10 @@ a {
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 3px;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 /* ========================================
@@ -234,6 +240,11 @@ a {
 .orbit { animation: orbit-dash 6s linear infinite; }
 .marquee-track { animation: marquee 38s linear infinite; width: max-content; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Safari iOS peut peindre des rectangles noirs avec les filtres SVG animés */
+@media (max-width: 767px) {
+  svg g[filter] { filter: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .float-a, .float-b, .float-c, .flame, .orbit, .marquee-track {

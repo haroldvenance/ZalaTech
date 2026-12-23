@@ -106,7 +106,7 @@ export default function RootLayout({
 
       </head>
 
-      <body className="font-body antialiased bg-page text-ink transition-colors duration-300 overflow-x-hidden">
+      <body className="font-body antialiased bg-page text-ink overflow-x-hidden">
         <PreferencesProvider>
           {children}
           <FloatingWhatsapp />
