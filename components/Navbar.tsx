@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 
@@ -14,11 +15,14 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
+  // Hors de l’accueil, les ancres doivent d’abord ramener à l’accueil.
+  const base = usePathname() === "/" ? "" : "/";
+
   const links = [
-    { label: t.nav.services, href: "#services" },
-    { label: t.nav.work, href: "#realisations" },
-    { label: t.nav.about, href: "#a-propos" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.services, href: `${base}#services` },
+    { label: t.nav.work, href: `${base}#realisations` },
+    { label: t.nav.about, href: `${base}#a-propos` },
+    { label: t.nav.contact, href: `${base}#contact` },
   ];
 
   useEffect(() => {
@@ -57,7 +61,7 @@ export default function Navbar() {
         }`}
       >
         <a
-          href="#accueil"
+          href={`${base}#accueil`}
           aria-label="Zala Tech - Accueil"
           onClick={closeMenu}
           className="relative z-10"
@@ -82,7 +86,7 @@ export default function Navbar() {
           <Controls />
 
           <a
-            href="#contact"
+            href={`${base}#contact`}
             className="btn btn-brand !rounded-xl !py-2.5 pl-5 pr-3 shadow-md"
           >
             {t.nav.cta}
@@ -147,7 +151,7 @@ export default function Navbar() {
               </div>
 
               <a
-                href="#contact"
+                href={`${base}#contact`}
                 onClick={closeMenu}
                 className="btn btn-brand mt-5 w-full"
               >

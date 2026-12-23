@@ -241,14 +241,21 @@ html.dark {
 .marquee-track { animation: marquee 38s linear infinite; width: max-content; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
-/* Safari iOS peut peindre des rectangles noirs avec les filtres SVG animés */
-@media (max-width: 767px) {
-  svg g[filter] { filter: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .float-a, .float-b, .float-c, .flame, .orbit, .marquee-track {
     animation: none;
   }
   html { scroll-behavior: auto; }
+}
+
+/* ========================================
+   MOBILE : aucun effet graphique lourd
+   (Safari iOS peut peindre des rectangles noirs avec les flous,
+   filtres et animations). Doit rester à la fin du fichier.
+======================================== */
+@media (max-width: 767px) {
+  [class*=" blur-"] { display: none; }
+  * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  svg [filter] { filter: none; }
+  .float-a, .float-b, .float-c, .flame, .orbit, .animate-ping { animation: none !important; }
 }

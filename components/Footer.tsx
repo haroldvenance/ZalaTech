@@ -12,10 +12,10 @@ export default function Footer() {
   const tel = `tel:${PHONE_DISPLAY.replace(/[^\d+]/g, "")}`;
 
   const links = [
-    { label: t.nav.services, href: "#services" },
-    { label: t.nav.work, href: "#realisations" },
-    { label: t.nav.about, href: "#a-propos" },
-    { label: t.nav.contact, href: "#contact" },
+    { label: t.nav.services, href: "/#services" },
+    { label: t.nav.work, href: "/#realisations" },
+    { label: t.nav.about, href: "/#a-propos" },
+    { label: t.nav.contact, href: "/#contact" },
   ];
 
   return (
@@ -25,7 +25,7 @@ export default function Footer() {
           <div className="max-w-md">
             <Logo />
             <p className="mt-5 text-sm leading-7 text-muted-ink">{t.footer.desc}</p>
-            <a href="#services" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">{t.nav.services}</a>
+            <a href="/#services" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">{t.nav.services}</a>
           </div>
 
           <div>
