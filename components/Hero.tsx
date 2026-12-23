@@ -1,20 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 import HeroIllustration from "@/components/HeroIllustration";
 import { usePrefs } from "@/components/Preferences";
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
-};
 
 export default function Hero() {
   const { t } = usePrefs();
@@ -33,16 +22,14 @@ export default function Hero() {
 
       <div className="section-container relative z-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         {/* Texte */}
-        <motion.div variants={container} initial="hidden" animate="show">
-          <motion.p
-            variants={item}
+        <div>
+          <p
             className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/80 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--brand)] shadow-sm"
           >
             {t.hero.eyebrow}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            variants={item}
+          <h1
             className="mt-6 max-w-[13ch] font-heading text-[2.65rem] font-extrabold leading-[1.02] tracking-[-0.045em] text-ink sm:text-6xl xl:text-[4.25rem]"
           >
             <span className="block">{t.hero.titleLead}</span>
@@ -56,10 +43,9 @@ export default function Hero() {
             >
               {t.hero.titleAccentB}
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.svg
-            variants={item}
+          <svg
             aria-hidden="true"
             viewBox="0 0 60 12"
             className="mt-4 h-3 w-14 text-[var(--brand)]"
@@ -71,16 +57,15 @@ export default function Hero() {
               strokeWidth="2.2"
               strokeLinecap="round"
             />
-          </motion.svg>
+          </svg>
 
-          <motion.p
-            variants={item}
+          <p
             className="mt-6 max-w-xl text-base leading-7 text-muted-ink sm:text-lg sm:leading-8"
           >
             {t.hero.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <a href="#services" className="btn btn-brand min-h-12 px-6">
               {t.services.eyebrow}
               <ArrowRight size={17} />
@@ -93,9 +78,9 @@ export default function Hero() {
               {t.hero.ctaPrimary}
               <ArrowRight size={17} />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.ul variants={item} className="mt-9 flex flex-wrap gap-2">
+          <ul className="mt-9 flex flex-wrap gap-2">
             {t.hero.tags.map((tag) => (
               <li
                 key={tag}
@@ -104,16 +89,11 @@ export default function Hero() {
                 {tag}
               </li>
             ))}
-          </motion.ul>
-        </motion.div>
+          </ul>
+        </div>
 
         {/* Illustration */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-[600px] lg:translate-x-3"
-        >
+        <div className="relative mx-auto w-full max-w-[600px] lg:translate-x-3">
           <HeroIllustration />
 
           <div className="float-c absolute right-0 top-1 flex h-24 w-24 items-center justify-center rounded-3xl border border-line bg-surface/95 p-3 text-center shadow-[var(--shadow-md)] sm:right-1 sm:h-28 sm:w-28">
@@ -124,7 +104,7 @@ export default function Hero() {
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
