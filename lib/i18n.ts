@@ -36,9 +36,8 @@ const fr = {
     items: [
       { title: "Données & Intelligence décisionnelle", description: "Collecte, centralisation et fiabilisation des données, tableaux de bord, reporting et analyses pour éclairer les décisions.", tag: "Décision" },
       { title: "Intelligence artificielle", description: "Prévisions, détection d'anomalies, assistants documentaires et automatisation intelligente adaptés à vos métiers.", tag: "IA" },
-      { title: "Développement logiciel", description: "Applications web et mobiles, logiciels métier, plateformes numériques et évolution de vos outils existants.", tag: "Logiciel" },
+      { title: "Développement logiciel & ingénierie des systèmes", description: "Applications web et mobiles, logiciels métier, API, architectures backend et systèmes transactionnels robustes et évolutifs.", tag: "Logiciel" },
       { title: "Cybersécurité", description: "Audits, tests d'intrusion autorisés, sécurisation des API et intégration de la sécurité au développement.", tag: "Protection" },
-      { title: "Ingénierie des systèmes", description: "Architectures backend, API et systèmes transactionnels robustes, performants et évolutifs.", tag: "Architecture" },
       { title: "Infrastructures & Cloud", description: "Déploiement, hébergement, CI/CD, supervision, sauvegardes et continuité des services numériques.", tag: "Cloud" },
       { title: "Blockchain, Web3 & Cryptomonnaies", description: "Smart contracts conçus et audités, DApps, paiements crypto et accompagnement à l'achat et la vente de cryptomonnaies.", tag: "Web3" },
       { title: "Formation", description: "Formations pratiques en data, IA, développement et cybersécurité pour les professionnels, étudiants et organisations.", tag: "Compétences" },

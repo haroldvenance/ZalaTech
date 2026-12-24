@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -47,30 +46,20 @@ export default function Services() {
           <p className="max-w-2xl text-base leading-7 text-muted-ink md:pb-1 md:text-lg">{t.services.subtitle}</p>
         </div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.12 }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-          className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {t.services.items.filter((_, index) => index !== 4).map((service, index) => {
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {t.services.items.map((service, index) => {
             const Icon = icons[index % icons.length];
             const color = colors[index % colors.length];
 
             return (
-              <motion.article
-                key={service.title}
-                variants={{
-                  hidden: { opacity: 0, y: 18 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.45 } },
-                }}
+              <article
+                key={index}
                 style={{ ["--c" as string]: color }}
                 className="tint-card card-hover group flex flex-col p-6"
               >
                 {/* Mini illustration */}
                 <div className="relative h-40 overflow-hidden rounded-2xl bg-surface/70">
-                  <Image src={images[index]} alt={`Illustration du pôle ${service.title}`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <Image src={images[index]} alt={`Illustration du pôle ${service.title}`} fill priority={index === 0} loading={index === 0 ? undefined : "lazy"} quality={75} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[var(--navy)]/55 via-transparent to-transparent" />
                   <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-lg" style={{background: color}}><Icon size={20} strokeWidth={1.8} /></span>
                 </div>
@@ -102,10 +91,10 @@ export default function Services() {
                     <ArrowRight size={16} />
                   </a>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

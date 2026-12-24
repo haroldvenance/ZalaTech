@@ -27,11 +27,14 @@ export const metadata: Metadata = {
   // les favoris et (via Google) à côté du nom du site dans les résultats.
   icons: {
     icon: [
+      { url: "/favicon.ico", type: "image/x-icon" },
+      { url: "/favicon.png", type: "image/png", sizes: "48x48" },
       { url: "/icon.png", type: "image/png", sizes: "48x48" },
-      { url: "/faviconcarre.png", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: "/icon.png",
-    apple: "/faviconcarre.png",
+    shortcut: "/favicon.ico",
+    apple: [
+      { url: "/faviconcarre.png", sizes: "512x512", type: "image/png" },
+    ],
   },
 
   openGraph: {
